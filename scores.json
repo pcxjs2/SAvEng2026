@@ -1,68 +1,37 @@
 {
- "updated": "2026-12-17T11:30:53.232Z",
+ "updated": "2026-12-17T11:39:51.812Z",
  "matches": {
   "t1": {
    "status": "live",
-   "statusText": "Day 1 - Session 1: England chose to bat.",
-   "xi": {
-    "ENG": [
-     "Emilio Gay",
-     "Ben Duckett",
-     "Asa Tribe",
-     "Joe Root",
-     "Harry Brook",
-     "Dan Lawrence",
-     "Jordan Cox",
-     "Gus Atkinson",
-     "Ollie Robinson",
-     "Jofra Archer",
-     "Sonny Baker"
-    ],
-    "SA": [
-     "Aiden Markram",
-     "Marques Ackerman",
-     "Zubayr Hamza",
-     "Temba Bavuma",
-     "Lhuan-dre Pretorius",
-     "Ryan Rickelton",
-     "Wiaan Mulder",
-     "Marco Jansen",
-     "Simon Harmer",
-     "Kagiso Rabada",
-     "Anrich Nortje"
-    ]
-   },
+   "statusText": "Day 1: 2nd Session - England opt to bat",
    "innings": [
     {
      "team": "ENG",
-     "label": "England 1st innings",
-     "score": "136/0 (28 ov)",
+     "label": "england 1st innings",
+     "score": "",
      "batting": [
       {
        "p": "Emilio Gay",
-       "id": 102565,
-       "r": 60,
-       "b": 96,
-       "f": 9,
+       "r": 36,
+       "b": 63,
+       "f": 6,
        "s": 0,
        "out": false,
-       "how": "not out"
+       "how": "batting"
       },
       {
        "p": "Ben Duckett",
-       "id": 65672,
-       "r": 71,
-       "b": 73,
-       "f": 10,
+       "r": 51,
+       "b": 45,
+       "f": 9,
        "s": 0,
        "out": false,
-       "how": "not out"
+       "how": "batting"
       }
      ],
      "bowling": [
       {
        "p": "Kagiso Rabada",
-       "id": 67296,
        "o": "6",
        "m": 0,
        "r": 26,
@@ -70,41 +39,39 @@
       },
       {
        "p": "Marco Jansen",
-       "id": 73871,
-       "o": "8",
+       "o": "5",
        "m": 2,
-       "r": 43,
+       "r": 23,
        "w": 0
       },
       {
        "p": "Wiaan Mulder",
-       "id": 74351,
-       "o": "4",
+       "o": "3.5",
        "m": 0,
        "r": 25,
        "w": 0
       },
       {
        "p": "Anrich Nortje",
-       "id": 63651,
-       "o": "5",
+       "o": "3",
        "m": 0,
-       "r": 19,
-       "w": 0
-      },
-      {
-       "p": "Simon Harmer",
-       "id": 61484,
-       "o": "5",
-       "m": 0,
-       "r": 19,
+       "r": 14,
        "w": 0
       }
-     ]
+     ],
+     "fielding": []
     }
    ],
-   "fetchedAt": "2026-12-17T10:30:00.000Z"
+   "source": "cricketdata",
+   "fetchedAt": "2026-12-17T11:39:51.812Z"
   }
  },
- "ids": {}
+ "ids": {
+  "t1": "331337d2-5c24-4478-ad50-298525724c95",
+  "t3": "ddb979ef-cd30-4152-bed2-630059d364f0",
+  "t2": "549686c8-e049-479d-8832-a253a3438830",
+  "o2": "f8ffb3ac-478d-4d4f-a40f-a694e43d7b10",
+  "o1": "955738ab-91e2-4faf-bcb5-ddf65b5b926d",
+  "o3": "b3029b94-c82b-451b-9203-e90c64c9d1ad"
+ }
 }
