@@ -2,9 +2,10 @@ name: Update scores
 
 on:
   schedule:
-    # Every 20 minutes, 07:00–20:59 UTC, in December and January.
-    # The script itself skips matches that haven't started or are finished.
-    - cron: "*/20 7-20 * 12,1 *"
+    # Every 3 hours: 00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, 21:00
+    # UTC (= UK time in Dec/Jan), in December and January. 8 checks x 10 hits
+    # = 80 of the 100 free daily CricketData hits. No-match days use nothing.
+    - cron: "0 0,3,6,9,12,15,18,21 * 12,1 *"
   workflow_dispatch:
     inputs:
       refetch_all:
@@ -42,6 +43,7 @@ jobs:
           node "$SCRIPT"
         env:
           REFETCH_ALL: ${{ inputs.refetch_all }}
+          CRICKETDATA_API_KEY: ${{ secrets.CRICKETDATA_API_KEY }}
 
       - name: Save scores.json
         if: success() || failure()
