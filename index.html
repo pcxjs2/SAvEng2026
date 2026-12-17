@@ -138,14 +138,11 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding-bottom:30px}
 
 <script>
 /* =====================================================================
-   DATA — this is the only part that changes after each match.
-   Batting rows: p=player, r=runs, b=balls, f=fours, s=sixes,
-                 out=true/false, how = dismissal text,
-                 fielders = names credited with a catch/stumping/run out.
-   Bowling rows: p, o=overs, m=maidens, r=runs, w=wickets.
+   SETUP — players and draft. Match scores are NOT kept here: they load from
+   scores.json, which a GitHub Action refreshes from ESPNcricinfo.
+   Fixtures live in matches.json, corrections in overrides.json.
    ===================================================================== */
 const DATA = {
-  updated: "17 Dec 2026 · 1st Test, Day 1, Session 1 (England 114/0 after 24 overs)",
   people: [
     {name:"James",   color:"var(--james)"},
     {name:"Ben",     color:"var(--ben)"},
@@ -185,37 +182,7 @@ const DATA = {
     [30,"Keshav Maharaj","SA","James"],
     [null,"Sam Cook","ENG",null]
   ],
-  matches: [
-    {
-      id:"t1", name:"1st Test", format:"Test", venue:"The Wanderers, Johannesburg", dates:"17–21 Dec 2026",
-      url:"https://www.cricinfo.com/series/england-in-south-africa-2026-27-1525641/south-africa-vs-england-1st-test-1525671/full-scorecard",
-      status:"live", statusText:"Day 1 · England chose to bat",
-      xi:{
-        ENG:["Emilio Gay","Ben Duckett","Asa Tribe","Joe Root","Harry Brook","Dan Lawrence","Jordan Cox","Gus Atkinson","Ollie Robinson","Jofra Archer","Sonny Baker"],
-        SA:["Aiden Markram","Marques Ackerman","Zubayr Hamza","Temba Bavuma","Lhuan-dré Pretorius","Ryan Rickelton","Wiaan Mulder","Marco Jansen","Simon Harmer","Kagiso Rabada","Anrich Nortje"]
-      },
-      innings:[
-        { team:"ENG", label:"England 1st innings", score:"114/0 (24 ov)",
-          batting:[
-            {p:"Emilio Gay", r:43, b:85, f:6, s:0, out:false, how:"not out"},
-            {p:"Ben Duckett", r:66, b:60, f:10, s:0, out:false, how:"not out"}
-          ],
-          bowling:[
-            {p:"Kagiso Rabada", o:"6", m:0, r:26, w:0},
-            {p:"Marco Jansen", o:"6", m:2, r:32, w:0},
-            {p:"Wiaan Mulder", o:"4", m:0, r:25, w:0},
-            {p:"Anrich Nortje", o:"5", m:0, r:19, w:0},
-            {p:"Simon Harmer", o:"3", m:0, r:8, w:0}
-          ]
-        }
-      ]
-    },
-    {id:"t2", name:"2nd Test", format:"Test", venue:"SuperSport Park, Centurion", dates:"26–30 Dec 2026", status:"upcoming"},
-    {id:"t3", name:"3rd Test", format:"Test", venue:"Newlands, Cape Town", dates:"3–7 Jan 2027", status:"upcoming"},
-    {id:"o1", name:"1st ODI", format:"ODI", venue:"Paarl", dates:"10 Jan 2027", status:"upcoming"},
-    {id:"o2", name:"2nd ODI (D/N)", format:"ODI", venue:"Bloemfontein", dates:"13 Jan 2027", status:"upcoming"},
-    {id:"o3", name:"3rd ODI", format:"ODI", venue:"Bloemfontein", dates:"15 Jan 2027", status:"upcoming"}
-  ],
+  matches: [],   // filled from matches.json + scores.json when the page loads
   // ODI draft and rules to be added nearer the series.
   odiDraft: []
 };
@@ -259,7 +226,7 @@ function matchStats(m){
       s.bat += pts.total;
       s.batLines.push({inn:inn.label, row, pts});
       (row.fielders||[]).forEach(f=>{
-        const kind = /^st/.test(row.how) ? "stumping" : /run out/.test(row.how) ? "runout" : "catch";
+        const kind = row.kind || (/^st/.test(row.how) ? "stumping" : /run out/.test(row.how) ? "runout" : "catch");
         const fs = get(f);
         fs.field += R[kind];
         fs.fieldLines.push({inn:inn.label, kind, victim:row.p, pts:R[kind]});
@@ -271,7 +238,58 @@ function matchStats(m){
       s.bowlLines.push({inn:inn.label, row, pts});
     });
   });
+  (OVERRIDES.adjustments||[]).filter(a=>a.match===m.id && a.player).forEach(a=>{
+    const s = get(a.player), cat = ["bat","bowl","field"].includes(a.category) ? a.category : "field";
+    s[cat] += Number(a.points)||0;
+    (s.adjLines = s.adjLines||[]).push(a);
+  });
   return out;
+}
+
+/* =====================================================================
+   LOADING — fixtures, live scores and corrections
+   ===================================================================== */
+let OVERRIDES = {names:{}, adjustments:[]};
+let SCORES_UPDATED = null;
+async function getJSON(file, fallback){
+  try{
+    const r = await fetch(file + "?t=" + Date.now(), {cache:"no-store"});
+    if(!r.ok) throw new Error(r.status);
+    return await r.json();
+  }catch(e){
+    if(fallback !== undefined) return fallback;
+    throw e;
+  }
+}
+function renameAll(match){
+  const map = {};
+  Object.entries(OVERRIDES.names||{}).forEach(([k,v])=>map[norm(k)] = v);
+  const fix = n => map[norm(n)] || n;
+  if(match.xi) Object.keys(match.xi).forEach(t=> match.xi[t] = match.xi[t].map(fix));
+  (match.innings||[]).forEach(inn=>{
+    (inn.batting||[]).forEach(r=>{ r.p = fix(r.p); if(r.fielders) r.fielders = r.fielders.map(fix); });
+    (inn.bowling||[]).forEach(r=>{ r.p = fix(r.p); });
+  });
+}
+async function loadData(){
+  const [fixtures, scores, overrides] = await Promise.all([
+    getJSON("matches.json"),
+    getJSON("scores.json", {updated:null, matches:{}}),
+    getJSON("overrides.json", {names:{}, adjustments:[]})
+  ]);
+  OVERRIDES = overrides;
+  SCORES_UPDATED = scores.updated;
+  DATA.matches = fixtures.map(fx=>{
+    const sc = (overrides.matches && overrides.matches[fx.id]) || scores.matches[fx.id];
+    const m = {...fx, status:"upcoming"};
+    if(sc && sc.status !== "upcoming" && (sc.innings||[]).length){
+      Object.assign(m, {status:sc.status, statusText:sc.statusText, xi:sc.xi, innings:sc.innings});
+      renameAll(m);
+    } else if(sc){
+      m.statusText = sc.statusText;
+    }
+    return m;
+  });
 }
 
 // Aggregate everything
@@ -312,7 +330,7 @@ function compute(){
 /* =====================================================================
    RENDER
    ===================================================================== */
-const S = compute();
+let S;
 const $ = (h)=>{const d=document.createElement("div"); d.innerHTML=h.trim(); return d.firstChild;};
 const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const sign = n => n<0 ? `<span class="neg">${n}</span>` : n;
@@ -327,7 +345,16 @@ const TABS = [
   ...DATA.people.map(p=>({id:"p-"+p.name.toLowerCase(), label:p.name, person:p}))
 ];
 
-document.getElementById("updated").textContent = "Last updated: " + DATA.updated;
+function setUpdated(){
+  const live = DATA.matches.find(m=>m.status==="live");
+  let txt = "Scores updated: ";
+  if(SCORES_UPDATED){
+    const d = new Date(SCORES_UPDATED);
+    txt += d.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  } else txt += "not yet";
+  if(live) txt += ` · ${live.name}: ${live.innings.map(i=>i.score && (i.team+" "+i.score)).filter(Boolean).slice(-1)[0]||""} · ${live.statusText||""}`;
+  document.getElementById("updated").textContent = txt + " · refreshes automatically during play";
+}
 const nav = document.getElementById("nav"), main = document.getElementById("main");
 TABS.forEach(t=>{
   const b = document.createElement("button");
@@ -423,7 +450,6 @@ function renderGames(){
     sec.appendChild(det);
   });
 }
-renderGames();
 
 /* ---------- Leaderboard ---------- */
 function renderLeaderboard(){
@@ -457,7 +483,6 @@ function renderLeaderboard(){
     </div>
     <div class="grid g3">${cat("bat","Most batting points")}${cat("bowl","Most bowling points")}${cat("field","Most fielding points")}</div>`;
 }
-renderLeaderboard();
 
 /* ---------- Teams ---------- */
 function renderTeams(){
@@ -476,7 +501,6 @@ function renderTeams(){
     ${und.length?`<p class="muted small">Undrafted: ${und.map(d=>esc(d[1])+" ("+d[2]+")").join(", ")}</p>`:""}
     <div class="card"><h2>ODI draft</h2><p class="muted" style="margin:0">To come, nearer the ODI series.</p></div>`;
 }
-renderTeams();
 
 /* ---------- Person tabs ---------- */
 function playerDetail(pl){
@@ -502,6 +526,9 @@ function playerDetail(pl){
     });
     s.fieldLines.forEach(l=>{
       lines.push(`<tr><td>Field · ${esc(l.inn)}</td><td>${{catch:"Catch",stumping:"Stumping",runout:"Run out"}[l.kind]} — ${esc(l.victim)}</td><td></td><td class="n"><b>${l.pts}</b></td></tr>`);
+    });
+    (s.adjLines||[]).forEach(a=>{
+      lines.push(`<tr><td>Correction</td><td>${esc(a.note||"Manual adjustment")}</td><td class="muted">${esc(a.category||"field")}</td><td class="n"><b>${sign(Number(a.points)||0)}</b></td></tr>`);
     });
     const t = s.bat+s.bowl+s.field;
     return `<p style="margin:10px 0 4px"><b>${m.name}</b> ${m.status==="live"?'<span class="pill live">Live</span>':""} — ${sign(t)} pts</p>
@@ -537,10 +564,29 @@ function renderPerson(p){
   </div>
   ${matchRows?`<div class="card"><h2>Points by match</h2><table><tbody>${matchRows}</tbody></table></div>`:""}`;
 }
-DATA.people.forEach(renderPerson);
 
 const start = (location.hash||"").slice(1);
 show(TABS.some(t=>t.id===start) ? start : "leaderboard");
+
+function renderAll(){
+  S = compute();
+  setUpdated();
+  renderGames(); renderLeaderboard(); renderTeams();
+  DATA.people.forEach(renderPerson);
+}
+const loading = `<div class="card"><p class="muted" style="margin:0">Loading scores…</p></div>`;
+["games","leaderboard","teams",...DATA.people.map(p=>"p-"+p.name.toLowerCase())].forEach(id=>document.getElementById(id).innerHTML = loading);
+loadData().then(renderAll).catch(err=>{
+  console.error(err);
+  document.getElementById("updated").textContent = "Couldn't load the scores.";
+  const msg = `<div class="card"><h2>Scores didn't load</h2><p class="muted" style="margin:0">The page reads matches.json and scores.json from the same folder. They only load when the page is opened from your GitHub site, not straight from a file on your computer.</p></div>`;
+  ["games","leaderboard","teams",...DATA.people.map(p=>"p-"+p.name.toLowerCase())].forEach(id=>document.getElementById(id).innerHTML = msg);
+});
+// Pick up new scores while the page is open
+setInterval(()=>{
+  const before = SCORES_UPDATED;
+  loadData().then(()=>{ if(SCORES_UPDATED !== before) renderAll(); }).catch(()=>{});
+}, 5*60*1000);
 </script>
 </body>
 </html>

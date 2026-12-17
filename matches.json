@@ -1,0 +1,8 @@
+[
+ {"id": "t1", "name": "1st Test", "format": "Test", "venue": "The Wanderers, Johannesburg", "dates": "17–21 Dec 2026", "start": "2026-12-17", "url": "https://www.cricinfo.com/series/england-in-south-africa-2026-27-1525641/south-africa-vs-england-1st-test-1525671/full-scorecard"},
+ {"id": "t2", "name": "2nd Test", "format": "Test", "venue": "SuperSport Park, Centurion", "dates": "26–30 Dec 2026", "start": "2026-12-26", "url": "https://www.cricinfo.com/series/england-in-south-africa-2026-27-1525641/south-africa-vs-england-2nd-test-1525672/full-scorecard"},
+ {"id": "t3", "name": "3rd Test", "format": "Test", "venue": "Newlands, Cape Town", "dates": "3–7 Jan 2027", "start": "2027-01-03", "url": "https://www.cricinfo.com/series/england-in-south-africa-2026-27-1525641/south-africa-vs-england-3rd-test-1525673/full-scorecard"},
+ {"id": "o1", "name": "1st ODI", "format": "ODI", "venue": "Paarl", "dates": "10 Jan 2027", "start": "2027-01-10", "url": "https://www.cricinfo.com/series/england-in-south-africa-2026-27-1525641/south-africa-vs-england-1st-odi-1525674/full-scorecard"},
+ {"id": "o2", "name": "2nd ODI (D/N)", "format": "ODI", "venue": "Bloemfontein", "dates": "13 Jan 2027", "start": "2027-01-13", "url": "https://www.cricinfo.com/series/england-in-south-africa-2026-27-1525641/south-africa-vs-england-2nd-odi-1525675/full-scorecard"},
+ {"id": "o3", "name": "3rd ODI", "format": "ODI", "venue": "Bloemfontein", "dates": "15 Jan 2027", "start": "2027-01-15", "url": "https://www.cricinfo.com/series/england-in-south-africa-2026-27-1525641/south-africa-vs-england-3rd-odi-1525676/full-scorecard"}
+]

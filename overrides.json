@@ -1,0 +1,5 @@
+{
+ "_help": "Corrections that always win over what's fetched from Cricinfo. 'names' maps a Cricinfo name to the name in our draft. 'adjustments' adds or removes points, e.g. {\"match\":\"t1\",\"player\":\"Joe Root\",\"category\":\"field\",\"points\":10,\"note\":\"Catch missing from scorecard\"}. category is bat, bowl or field.",
+ "names": {},
+ "adjustments": []
+}
