@@ -23,27 +23,38 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Fetch scorecards
-        run: node scripts/fetch-scores.mjs
+        run: |
+          # Works wherever the site sits in the repo (root or a subfolder)
+          SCRIPT=$(git ls-files | grep 'scripts/fetch-scores.mjs$' | head -1)
+          if [ -z "$SCRIPT" ]; then
+            echo "Can't find scripts/fetch-scores.mjs in the repo. Upload the scripts folder next to index.html."
+            echo "Files in the repo:"; git ls-files
+            exit 1
+          fi
+          echo "Using $SCRIPT"
+          node "$SCRIPT"
         env:
           REFETCH_ALL: ${{ inputs.refetch_all }}
 
       - name: Save scores.json
         if: success() || failure()
         run: |
-          if git diff --quiet -- scores.json; then
+          CHANGED=$(git status --porcelain | grep 'scores.json$' || true)
+          if [ -z "$CHANGED" ]; then
             echo "No changes to save"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add scores.json
+          git add -A -- '*scores.json'
           git commit -m "Update scores"
           git pull --rebase
           git push
+          
