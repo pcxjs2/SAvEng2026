@@ -440,7 +440,7 @@ function matchPersonTotals(m){
 }
 function renderGames(){
   const sec = document.getElementById("games");
-  sec.innerHTML = `<div class="card" style="padding:14px 18px"><span class="muted small">Tap a match to see every drafted player's points. Scores update about every 90 minutes during play.</span></div>`;
+  sec.innerHTML = `<div class="card" style="padding:14px 18px"><span class="muted small">Tap a match to see every drafted player's points. Scores update every 3 hours.</span></div>`;
   DATA.matches.forEach((m,i)=>{
     const tot = matchPersonTotals(m);
     const pill = `<span class="pill ${m.status}">${m.status==="live"?"Live":m.status==="result"?"Result":"Upcoming"}</span>`;
