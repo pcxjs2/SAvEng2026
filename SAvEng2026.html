@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fantasy Cricket · England in South Africa 2026/27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pitch:#0f3d2e; --pitch-2:#14513d; --cream:#f6f1e4; --paper:#fffdf7; --ink:#1d2420; --muted:#6b7068;
+  --line:#e4dccb; --gold:#c9a227; --silver:#9aa3a8; --bronze:#b0703c; --red:#b3362f; --green:#2e7d4f;
+  --james:#2f6db5; --ben:#c0492b; --richard:#7a4fb0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0}
+a{color:var(--pitch-2)}
+header{background:var(--pitch);color:var(--cream);padding:28px 20px 0;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;background:radial-gradient(ellipse at center,rgba(255,255,255,.07),transparent 70%)}
+.wrap{max-width:1040px;margin:0 auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;opacity:.75;font-weight:600}
+header h1{font-size:clamp(26px,4.5vw,40px);font-weight:800;margin:6px 0 4px}
+.updated{font-size:13px;opacity:.75}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:22px;scrollbar-width:none;position:relative;z-index:1}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:0;background:transparent;color:var(--cream);opacity:.7;font:600 14px Inter,sans-serif;padding:11px 16px;border-radius:10px 10px 0 0;cursor:pointer}
+nav button:hover{opacity:1}
+nav button.active{background:var(--cream);color:var(--pitch);opacity:1}
+nav .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+main{padding:26px 20px 60px}
+section{display:none}
+section.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.card h2{font-size:22px;margin-bottom:12px}
+.card h3{font-size:17px;margin-bottom:8px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.total td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;padding:2px 8px;border-radius:99px;text-transform:uppercase}
+.pill.live{background:#fde8e6;color:var(--red)}
+.pill.live:before{content:"● ";animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+.pill.result{background:#e5f2ea;color:var(--green)}
+.pill.upcoming{background:#eee9dc;color:var(--muted)}
+.pill.ENG{background:#e8eef8;color:#1f4f99}
+.pill.SA{background:#e6f2e9;color:#1e6a3a}
+.flag{font-size:12px;font-weight:700;width:30px;display:inline-block;color:var(--muted)}
+.neg{color:var(--red)}
+/* rules */
+.rule-list{list-style:none;padding:0;margin:0}
+.rule-list li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.rule-list li:last-child{border:0}
+.rule-list b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:#fbf6e7;border-left:4px solid var(--gold);padding:12px 14px;border-radius:6px;font-size:14px}
+/* podium */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:14px;padding:10px 0 0;min-height:300px}
+.step{flex:1;max-width:220px;text-align:center}
+.step .who{font-family:Fraunces,serif;font-size:24px;font-weight:800}
+.step .pts{font-size:15px;color:var(--muted);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.step .block{border-radius:12px 12px 0 0;color:#fff;font:800 44px Fraunces,serif;display:flex;align-items:flex-start;justify-content:center;padding-top:14px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.step.p1 .block{height:190px;background:linear-gradient(var(--gold),#a8861a)}
+.step.p2 .block{height:140px;background:linear-gradient(var(--silver),#7c8489)}
+.step.p3 .block{height:100px;background:linear-gradient(var(--bronze),#8f5729)}
+.avatar{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 22px Fraunces,serif}
+.bar{height:10px;border-radius:5px;background:#eee7d6;overflow:hidden;margin-top:4px}
+.bar>span{display:block;height:100%;border-radius:5px}
+.cat-row{display:grid;grid-template-columns:80px 1fr 56px;gap:10px;align-items:center;padding:6px 0}
+.cat-row .nm{font-weight:600}
+.cat-row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+ol.top{padding-left:20px;margin:8px 0 0}
+ol.top li{padding:3px 0}
+ol.top li span.o{font-size:12px;color:var(--muted)}
+/* games */
+.match{border:1px solid var(--line);border-radius:14px;background:var(--paper);margin-bottom:14px;overflow:hidden}
+.match summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center}
+.match summary::-webkit-details-marker{display:none}
+.match .mt{font-family:Fraunces,serif;font-size:19px;font-weight:600}
+.match .meta{font-size:13px;color:var(--muted)}
+.match .mpts{display:flex;gap:14px;font-size:13px;flex-wrap:wrap}
+.match .mpts b{font-size:16px}
+.match .body{padding:0 18px 18px;border-top:1px solid var(--line)}
+.match[open] summary{background:#fbf8ef}
+.chev{transition:transform .2s;color:var(--muted)}
+.match[open] .chev{transform:rotate(90deg)}
+.score-line{font-size:14px;margin:12px 0 4px}
+/* teams */
+.team-card{border-top:6px solid}
+.team-card li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.team-card ul{list-style:none;margin:0;padding:0}
+.pick{font-size:12px;color:var(--muted);width:32px;font-variant-numeric:tabular-nums}
+.team-card .tp{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+/* person */
+.hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hero .big{font:800 48px Fraunces,serif;line-height:1}
+.stat-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:16px}
+.tile{background:#fbf8ef;border:1px solid var(--line);border-radius:10px;padding:12px}
+.tile .k{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.tile .v{font:800 26px Fraunces,serif}
+details.pl{border-bottom:1px solid var(--line)}
+details.pl summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:34px 1fr 56px 56px 56px 64px;gap:6px;padding:10px 4px;align-items:center}
+details.pl summary::-webkit-details-marker{display:none}
+details.pl summary:hover{background:#fbf8ef}
+.pl-head{display:grid;grid-template-columns:34px 1fr 56px 56px 56px 64px;gap:6px;padding:6px 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
+.pl-head .n,details.pl .n{text-align:right;font-variant-numeric:tabular-nums}
+details.pl .tot{font-weight:800}
+.pl-detail{padding:4px 8px 14px 40px;font-size:13px}
+.pl-detail table td,.pl-detail table th{padding:5px 6px}
+@media (max-width:600px){
+  details.pl summary,.pl-head{grid-template-columns:28px 1fr 40px 40px 40px 50px;font-size:13px}
+  .pl-detail{padding-left:8px}
+  .step .who{font-size:18px}.step .block{font-size:32px}
+  .podium{gap:8px}
+}
+footer{text-align:center;font-size:12px;color:var(--muted);padding-bottom:30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">England tour of South Africa 2026/27</div>
+    <h1>Fantasy Cricket</h1>
+    <div class="updated" id="updated"></div>
+    <nav id="nav"></nav>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<footer>Points worked out from the ESPNcricinfo scorecards. James · Ben · Richard</footer>
+
+<script>
+/* =====================================================================
+   DATA — this is the only part that changes after each match.
+   Batting rows: p=player, r=runs, b=balls, f=fours, s=sixes,
+                 out=true/false, how = dismissal text,
+                 fielders = names credited with a catch/stumping/run out.
+   Bowling rows: p, o=overs, m=maidens, r=runs, w=wickets.
+   ===================================================================== */
+const DATA = {
+  updated: "17 Dec 2026 · 1st Test, Day 1, Session 1 (England 114/0 after 24 overs)",
+  people: [
+    {name:"James",   color:"var(--james)"},
+    {name:"Ben",     color:"var(--ben)"},
+    {name:"Richard", color:"var(--richard)"}
+  ],
+  // Test draft: pick number, player, team, owner (null = undrafted)
+  testDraft: [
+    [1,"Joe Root","ENG","James"],
+    [2,"Harry Brook","ENG","Ben"],
+    [3,"Marco Jansen","SA","Richard"],
+    [4,"Kagiso Rabada","SA","Richard"],
+    [5,"Jofra Archer","ENG","Ben"],
+    [6,"Aiden Markram","SA","James"],
+    [7,"Ollie Robinson","ENG","James"],
+    [8,"David Bedingham","SA","Ben"],
+    [9,"Ben Duckett","ENG","Richard"],
+    [10,"Temba Bavuma","SA","Richard"],
+    [11,"Jordan Cox","ENG","Ben"],
+    [12,"Simon Harmer","SA","James"],
+    [13,"Wiaan Mulder","SA","James"],
+    [14,"Marques Ackerman","SA","Ben"],
+    [15,"Gus Atkinson","ENG","Richard"],
+    [16,"Ryan Rickelton","SA","Richard"],
+    [17,"Dan Lawrence","ENG","Ben"],
+    [18,"Jamie Smith","ENG","James"],
+    [19,"Anrich Nortje","SA","James"],
+    [20,"Zubayr Hamza","SA","Ben"],
+    [21,"Tony de Zorzi","SA","Richard"],
+    [22,"Brydon Carse","ENG","Richard"],
+    [23,"Emilio Gay","ENG","Ben"],
+    [24,"Liam Patterson-White","ENG","James"],
+    [25,"Lhuan-dré Pretorius","SA","James"],
+    [26,"Corbin Bosch","SA","Ben"],
+    [27,"Lungi Ngidi","SA","Richard"],
+    [28,"Asa Tribe","ENG","Richard"],
+    [29,"Sonny Baker","ENG","Ben"],
+    [30,"Keshav Maharaj","SA","James"],
+    [null,"Sam Cook","ENG",null]
+  ],
+  matches: [
+    {
+      id:"t1", name:"1st Test", format:"Test", venue:"The Wanderers, Johannesburg", dates:"17–21 Dec 2026",
+      url:"https://www.cricinfo.com/series/england-in-south-africa-2026-27-1525641/south-africa-vs-england-1st-test-1525671/full-scorecard",
+      status:"live", statusText:"Day 1 · England chose to bat",
+      xi:{
+        ENG:["Emilio Gay","Ben Duckett","Asa Tribe","Joe Root","Harry Brook","Dan Lawrence","Jordan Cox","Gus Atkinson","Ollie Robinson","Jofra Archer","Sonny Baker"],
+        SA:["Aiden Markram","Marques Ackerman","Zubayr Hamza","Temba Bavuma","Lhuan-dré Pretorius","Ryan Rickelton","Wiaan Mulder","Marco Jansen","Simon Harmer","Kagiso Rabada","Anrich Nortje"]
+      },
+      innings:[
+        { team:"ENG", label:"England 1st innings", score:"114/0 (24 ov)",
+          batting:[
+            {p:"Emilio Gay", r:43, b:85, f:6, s:0, out:false, how:"not out"},
+            {p:"Ben Duckett", r:66, b:60, f:10, s:0, out:false, how:"not out"}
+          ],
+          bowling:[
+            {p:"Kagiso Rabada", o:"6", m:0, r:26, w:0},
+            {p:"Marco Jansen", o:"6", m:2, r:32, w:0},
+            {p:"Wiaan Mulder", o:"4", m:0, r:25, w:0},
+            {p:"Anrich Nortje", o:"5", m:0, r:19, w:0},
+            {p:"Simon Harmer", o:"3", m:0, r:8, w:0}
+          ]
+        }
+      ]
+    },
+    {id:"t2", name:"2nd Test", format:"Test", venue:"SuperSport Park, Centurion", dates:"26–30 Dec 2026", status:"upcoming"},
+    {id:"t3", name:"3rd Test", format:"Test", venue:"Newlands, Cape Town", dates:"3–7 Jan 2027", status:"upcoming"},
+    {id:"o1", name:"1st ODI", format:"ODI", venue:"Paarl", dates:"10 Jan 2027", status:"upcoming"},
+    {id:"o2", name:"2nd ODI (D/N)", format:"ODI", venue:"Bloemfontein", dates:"13 Jan 2027", status:"upcoming"},
+    {id:"o3", name:"3rd ODI", format:"ODI", venue:"Bloemfontein", dates:"15 Jan 2027", status:"upcoming"}
+  ],
+  // ODI draft and rules to be added nearer the series.
+  odiDraft: []
+};
+
+/* =====================================================================
+   SCORING
+   ===================================================================== */
+const RULES = {
+  Test: {
+    run:1, four:1, six:2, fifty:25, duck:-10,
+    wicket:25, maiden:5,
+    catch:10, stumping:10, runout:10
+  }
+};
+const rulesFor = m => RULES[m.format] || RULES.Test;
+
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const draftFor = m => m.format === "ODI" ? DATA.odiDraft : DATA.testDraft;
+
+function battingPts(row, R){
+  const runs = row.r*R.run, fours = row.f*R.four, sixes = row.s*R.six;
+  const fifties = Math.floor(row.r/50)*R.fifty;
+  const duck = (row.out && row.r===0) ? R.duck : 0;
+  return {runs, fours, sixes, fifties, duck, total: runs+fours+sixes+fifties+duck};
+}
+function bowlingPts(row, R){
+  const wk = row.w*R.wicket, md = row.m*R.maiden;
+  return {wk, md, total: wk+md};
+}
+
+// Returns { normName: {name, bat, bowl, field, batLines[], bowlLines[], fieldLines[]} } for one match
+function matchStats(m){
+  const R = rulesFor(m), out = {};
+  const get = name => {
+    const k = norm(name);
+    return out[k] || (out[k] = {name, bat:0, bowl:0, field:0, batLines:[], bowlLines:[], fieldLines:[]});
+  };
+  (m.innings||[]).forEach(inn=>{
+    (inn.batting||[]).forEach(row=>{
+      const pts = battingPts(row, R), s = get(row.p);
+      s.bat += pts.total;
+      s.batLines.push({inn:inn.label, row, pts});
+      (row.fielders||[]).forEach(f=>{
+        const kind = /^st/.test(row.how) ? "stumping" : /run out/.test(row.how) ? "runout" : "catch";
+        const fs = get(f);
+        fs.field += R[kind];
+        fs.fieldLines.push({inn:inn.label, kind, victim:row.p, pts:R[kind]});
+      });
+    });
+    (inn.bowling||[]).forEach(row=>{
+      const pts = bowlingPts(row, R), s = get(row.p);
+      s.bowl += pts.total;
+      s.bowlLines.push({inn:inn.label, row, pts});
+    });
+  });
+  return out;
+}
+
+// Aggregate everything
+function compute(){
+  const players = {};   // key -> {name, team, owner, pick, bat, bowl, field, matches:{id:stats}}
+  DATA.testDraft.forEach(([pick,name,team,owner])=>{
+    players[norm(name)] = {name, team, owner, pick, bat:0, bowl:0, field:0, matches:{}};
+  });
+  DATA.odiDraft.forEach(([pick,name,team,owner])=>{
+    const k = norm(name)+"|odi";
+    players[k] = {name, team, owner, pick, bat:0, bowl:0, field:0, matches:{}, odi:true};
+  });
+  const people = {};
+  DATA.people.forEach(p=> people[p.name] = {...p, bat:0, bowl:0, field:0, total:0, byMatch:{}});
+  const perMatch = {};
+  DATA.matches.forEach(m=>{
+    if(!m.innings) return;
+    const st = matchStats(m);
+    perMatch[m.id] = st;
+    Object.entries(st).forEach(([k,s])=>{
+      const key = m.format==="ODI" ? k+"|odi" : k;
+      const pl = players[key];
+      if(!pl) return;
+      pl.bat += s.bat; pl.bowl += s.bowl; pl.field += s.field;
+      pl.matches[m.id] = s;
+      if(pl.owner){
+        const pp = people[pl.owner];
+        pp.bat += s.bat; pp.bowl += s.bowl; pp.field += s.field;
+        pp.byMatch[m.id] = (pp.byMatch[m.id]||0) + s.bat + s.bowl + s.field;
+      }
+    });
+  });
+  Object.values(players).forEach(p=> p.total = p.bat+p.bowl+p.field);
+  Object.values(people).forEach(p=> p.total = p.bat+p.bowl+p.field);
+  return {players, people, perMatch};
+}
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+const S = compute();
+const $ = (h)=>{const d=document.createElement("div"); d.innerHTML=h.trim(); return d.firstChild;};
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sign = n => n<0 ? `<span class="neg">${n}</span>` : n;
+const colorOf = name => (DATA.people.find(p=>p.name===name)||{}).color || "var(--muted)";
+const playedIn = (m, name) => m.xi && [...(m.xi.ENG||[]),...(m.xi.SA||[])].some(x=>norm(x)===norm(name));
+
+const TABS = [
+  {id:"rules", label:"Rules"},
+  {id:"games", label:"Games"},
+  {id:"leaderboard", label:"Leaderboard"},
+  {id:"teams", label:"Teams"},
+  ...DATA.people.map(p=>({id:"p-"+p.name.toLowerCase(), label:p.name, person:p}))
+];
+
+document.getElementById("updated").textContent = "Last updated: " + DATA.updated;
+const nav = document.getElementById("nav"), main = document.getElementById("main");
+TABS.forEach(t=>{
+  const b = document.createElement("button");
+  b.innerHTML = (t.person ? `<span class="dot" style="background:${t.person.color}"></span>` : "") + t.label;
+  b.dataset.tab = t.id;
+  b.onclick = ()=>show(t.id);
+  nav.appendChild(b);
+  const sec = document.createElement("section"); sec.id = t.id; main.appendChild(sec);
+});
+function show(id){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active", b.dataset.tab===id));
+  document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active", s.id===id));
+  try{ history.replaceState(null,"","#"+id); }catch(e){}
+}
+
+/* ---------- Rules ---------- */
+document.getElementById("rules").innerHTML = `
+<div class="card" style="padding:14px 18px"><h2 style="margin:0">Test rules</h2></div>
+<div class="grid g3">
+  <div class="card"><h2>Batting</h2><ul class="rule-list">
+    <li><span>Per run</span><b>1 pt</b></li>
+    <li><span>Bonus per four</span><b>+1</b></li>
+    <li><span>Bonus per six</span><b>+2</b></li>
+    <li><span>Every 50 runs in an innings</span><b>+25</b></li>
+    <li><span>Duck</span><b class="neg">−10</b></li>
+  </ul></div>
+  <div class="card"><h2>Bowling</h2><ul class="rule-list">
+    <li><span>Per wicket</span><b>25 pts</b></li>
+    <li><span>Per maiden over</span><b>5 pts</b></li>
+  </ul></div>
+  <div class="card"><h2>Fielding</h2><ul class="rule-list">
+    <li><span>Per catch</span><b>10 pts</b></li>
+    <li><span>Per stumping</span><b>10 pts</b></li>
+    <li><span>Per run out</span><b>10 pts</b></li>
+    <li><span>Substitute fielders count too</span><b>✓</b></li>
+  </ul></div>
+</div>
+<div class="card" style="padding:14px 18px;margin-top:8px"><h2 style="margin:0">ODI rules</h2></div>
+<div class="card">
+  <p class="muted" style="margin:0">The ODI series has its own draft and scoring rules. They'll be added here before the 1st ODI on 10 January.</p>
+</div>
+<div class="card">
+  <h2>How it works</h2>
+  <p style="margin:0">Players score only in matches they play. The overall winner is whoever has the most points once all three Tests and all three ODIs are done.</p>
+</div>`;
+
+/* ---------- Games ---------- */
+function matchPersonTotals(m){
+  const t = {}; DATA.people.forEach(p=>t[p.name]=0);
+  const st = S.perMatch[m.id]; if(!st) return t;
+  const draft = draftFor(m);
+  Object.entries(st).forEach(([k,s])=>{
+    const d = draft.find(x=>norm(x[1])===k);
+    if(d && d[3]) t[d[3]] += s.bat+s.bowl+s.field;
+  });
+  return t;
+}
+function renderGames(){
+  const sec = document.getElementById("games");
+  sec.innerHTML = `<div class="card" style="padding:14px 18px"><span class="muted small">Tap a match to see every drafted player's points. Scores come from the ESPNcricinfo scorecard.</span></div>`;
+  DATA.matches.forEach((m,i)=>{
+    const tot = matchPersonTotals(m);
+    const pill = `<span class="pill ${m.status}">${m.status==="live"?"Live":m.status==="result"?"Result":"Upcoming"}</span>`;
+    const scores = (m.innings||[]).map(inn=>`${esc(inn.label)}: <b>${esc(inn.score||"")}</b>`).join(" &nbsp;·&nbsp; ");
+    let body = "";
+    if(m.innings){
+      const draft = draftFor(m);
+      const rows = draft.filter(d=>d[3]).map(d=>{
+        const s = S.perMatch[m.id][norm(d[1])];
+        const played = playedIn(m, d[1]);
+        return {d, s, played, tot: s ? s.bat+s.bowl+s.field : 0};
+      }).filter(r=>r.played || r.s).sort((a,b)=>b.tot-a.tot);
+      body = `<div class="body">
+        <p class="score-line">${scores}</p>
+        ${m.statusText?`<p class="muted small" style="margin:0 0 10px">${esc(m.statusText)}</p>`:""}
+        <table><thead><tr><th>Player</th><th>Owner</th><th class="n">Bat</th><th class="n">Bowl</th><th class="n">Field</th><th class="n">Total</th></tr></thead><tbody>
+        ${rows.map(r=>`<tr><td><span class="flag">${r.d[2]}</span>${esc(r.d[1])}</td><td style="color:${colorOf(r.d[3])};font-weight:600">${r.d[3]}</td>
+          <td class="n">${sign(r.s?r.s.bat:0)}</td><td class="n">${r.s?r.s.bowl:0}</td><td class="n">${r.s?r.s.field:0}</td><td class="n"><b>${sign(r.tot)}</b></td></tr>`).join("")}
+        </tbody></table>
+        ${(()=>{const out = draft.filter(d=>d[3] && !playedIn(m,d[1])); return out.length?`<p class="muted small" style="margin-top:10px">Not playing: ${out.map(d=>esc(d[1])+" ("+d[3]+")").join(", ")}</p>`:"";})()}
+        ${m.url?`<p class="small" style="margin-top:8px"><a href="${m.url}" target="_blank" rel="noopener">Full scorecard on ESPNcricinfo ↗</a></p>`:""}
+      </div>`;
+    } else {
+      body = `<div class="body"><p class="muted small" style="margin-top:12px">${m.format==="ODI"?"ODI draft and rules to come.":"Not started yet."}</p></div>`;
+    }
+    const det = document.createElement("details");
+    det.className = "match"; if(m.status==="live") det.open = true;
+    det.innerHTML = `<summary>
+        <div><div class="mt">${esc(m.name)} ${pill}</div><div class="meta">${esc(m.venue)} · ${esc(m.dates)}</div></div>
+        <div class="chev">▶</div>
+        <div class="mpts" style="grid-column:1/-1">${m.innings?DATA.people.map(p=>`<span><span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${p.color};margin-right:5px"></span>${p.name} <b>${sign(tot[p.name])}</b></span>`).join(""):""}</div>
+      </summary>${body}`;
+    sec.appendChild(det);
+  });
+}
+renderGames();
+
+/* ---------- Leaderboard ---------- */
+function renderLeaderboard(){
+  const ranked = Object.values(S.people).sort((a,b)=>b.total-a.total);
+  const order = [ranked[1], ranked[0], ranked[2]];
+  const cls = ["p2","p1","p3"], num = ["2","1","3"];
+  const podium = order.map((p,i)=>`<div class="step ${cls[i]}">
+      <div class="avatar" style="background:${p.color}">${p.name[0]}</div>
+      <div class="who">${p.name}</div><div class="pts">${p.total} pts</div>
+      <div class="block">${num[i]}</div></div>`).join("");
+  const cat = (key,label)=>{
+    const ps = Object.values(S.people).sort((a,b)=>b[key]-a[key]);
+    const max = Math.max(1, ...ps.map(p=>p[key]));
+    const players = Object.values(S.players).filter(p=>p.owner && p[key]!==0).sort((a,b)=>b[key]-a[key]).slice(0,5);
+    return `<div class="card"><h2>${label}</h2>
+      ${ps.map(p=>`<div class="cat-row"><span class="nm">${p.name}</span><div class="bar"><span style="width:${Math.max(0,p[key])/max*100}%;background:${p.color}"></span></div><span class="v">${sign(p[key])}</span></div>`).join("")}
+      <h3 style="margin-top:14px;font-size:15px">Top players</h3>
+      ${players.length?`<ol class="top">${players.map(p=>`<li>${esc(p.name)} <span class="o">(${p.owner})</span> — <b>${sign(p[key])}</b></li>`).join("")}</ol>`:`<p class="muted small">No points yet.</p>`}
+    </div>`;
+  };
+  const played = DATA.matches.filter(m=>m.status==="result").length;
+  document.getElementById("leaderboard").innerHTML = `
+    <div class="card"><h2 style="text-align:center">Overall standings</h2>
+      <p class="muted small" style="text-align:center;margin:0">${played} of ${DATA.matches.length} matches complete${DATA.matches.some(m=>m.status==="live")?" · includes live match":""}</p>
+      <div class="podium">${podium}</div>
+    </div>
+    <div class="card"><h2>Standings table</h2>
+      <table><thead><tr><th>#</th><th>Player</th><th class="n">Bat</th><th class="n">Bowl</th><th class="n">Field</th><th class="n">Total</th><th class="n">Gap</th></tr></thead><tbody>
+      ${ranked.map((p,i)=>`<tr><td>${i+1}</td><td style="font-weight:700;color:${p.color}">${p.name}</td><td class="n">${sign(p.bat)}</td><td class="n">${p.bowl}</td><td class="n">${p.field}</td><td class="n"><b>${p.total}</b></td><td class="n muted">${i?"−"+(ranked[0].total-p.total):"—"}</td></tr>`).join("")}
+      </tbody></table>
+    </div>
+    <div class="grid g3">${cat("bat","Most batting points")}${cat("bowl","Most bowling points")}${cat("field","Most fielding points")}</div>`;
+}
+renderLeaderboard();
+
+/* ---------- Teams ---------- */
+function renderTeams(){
+  const cols = DATA.people.map(p=>{
+    const picks = DATA.testDraft.filter(d=>d[3]===p.name);
+    return `<div class="card team-card" style="border-top-color:${p.color}">
+      <h2>${p.name}</h2>
+      <ul>${picks.map(d=>{const pl=S.players[norm(d[1])];return `<li><span class="pick">#${d[0]}</span><span class="pill ${d[2]}">${d[2]}</span>${esc(d[1])}<span class="tp">${sign(pl.total)}</span></li>`;}).join("")}</ul>
+      <p class="small muted" style="margin:10px 0 0">Team total: <b style="color:var(--ink)">${S.people[p.name].total} pts</b></p>
+    </div>`;
+  }).join("");
+  const und = DATA.testDraft.filter(d=>!d[3]);
+  document.getElementById("teams").innerHTML = `
+    <div class="card" style="padding:14px 18px"><b>Test draft</b> <span class="muted small">· snake draft, 30 picks</span></div>
+    <div class="grid g3">${cols}</div>
+    ${und.length?`<p class="muted small">Undrafted: ${und.map(d=>esc(d[1])+" ("+d[2]+")").join(", ")}</p>`:""}
+    <div class="card"><h2>ODI draft</h2><p class="muted" style="margin:0">To come, nearer the ODI series.</p></div>`;
+}
+renderTeams();
+
+/* ---------- Person tabs ---------- */
+function playerDetail(pl){
+  const ms = DATA.matches.filter(m=>m.innings && (pl.odi ? m.format==="ODI" : m.format!=="ODI"));
+  if(!ms.length) return `<p class="muted">No matches played yet.</p>`;
+  return ms.map(m=>{
+    const s = pl.matches[m.id];
+    if(!s){
+      return `<p><b>${m.name}</b> — <span class="muted">${playedIn(m,pl.name)?"Played, no points yet":"Did not play"}</span></p>`;
+    }
+    const lines = [];
+    s.batLines.forEach(l=>{
+      const r=l.row, p=l.pts, parts=[`${p.runs} runs`];
+      if(p.fours) parts.push(`+${p.fours} fours`);
+      if(p.sixes) parts.push(`+${p.sixes} sixes`);
+      if(p.fifties) parts.push(`+${p.fifties} milestone`);
+      if(p.duck) parts.push(`${p.duck} duck`);
+      lines.push(`<tr><td>Bat · ${esc(l.inn)}</td><td>${r.r}${r.out?"":"*"} (${r.b}b, ${r.f}×4, ${r.s}×6) <span class="muted">${esc(r.how||"")}</span></td><td class="muted">${parts.join(" ")}</td><td class="n"><b>${sign(p.total)}</b></td></tr>`);
+    });
+    s.bowlLines.forEach(l=>{
+      const r=l.row;
+      lines.push(`<tr><td>Bowl · ${esc(l.inn)}</td><td>${r.o}-${r.m}-${r.r}-${r.w}</td><td class="muted">${r.w} wkts × 25${r.m?` + ${r.m} maidens × 5`:""}</td><td class="n"><b>${l.pts.total}</b></td></tr>`);
+    });
+    s.fieldLines.forEach(l=>{
+      lines.push(`<tr><td>Field · ${esc(l.inn)}</td><td>${{catch:"Catch",stumping:"Stumping",runout:"Run out"}[l.kind]} — ${esc(l.victim)}</td><td></td><td class="n"><b>${l.pts}</b></td></tr>`);
+    });
+    const t = s.bat+s.bowl+s.field;
+    return `<p style="margin:10px 0 4px"><b>${m.name}</b> ${m.status==="live"?'<span class="pill live">Live</span>':""} — ${sign(t)} pts</p>
+      <table><tbody>${lines.join("") || `<tr><td class="muted">Played, no points yet</td></tr>`}</tbody></table>`;
+  }).join("");
+}
+function renderPerson(p){
+  const pp = S.people[p.name];
+  const rank = Object.values(S.people).sort((a,b)=>b.total-a.total).findIndex(x=>x.name===p.name)+1;
+  const roster = Object.values(S.players).filter(x=>x.owner===p.name).sort((a,b)=>b.total-a.total || a.pick-b.pick);
+  const best = roster[0];
+  const matchRows = DATA.matches.filter(m=>m.innings).map(m=>`<tr><td>${m.name} ${m.status==="live"?'<span class="pill live">Live</span>':""}</td><td class="n"><b>${sign(pp.byMatch[m.id]||0)}</b></td></tr>`).join("");
+  document.getElementById("p-"+p.name.toLowerCase()).innerHTML = `
+  <div class="card">
+    <div class="hero">
+      <div class="avatar" style="background:${p.color};width:70px;height:70px;font-size:30px;margin:0">${p.name[0]}</div>
+      <div><h2 style="margin:0;font-size:30px">${p.name}</h2><div class="muted">${["","1st","2nd","3rd"][rank]} place overall</div></div>
+      <div style="margin-left:auto;text-align:right"><div class="big">${pp.total}</div><div class="muted small">total points</div></div>
+    </div>
+    <div class="stat-tiles">
+      <div class="tile"><div class="k">Batting</div><div class="v">${sign(pp.bat)}</div></div>
+      <div class="tile"><div class="k">Bowling</div><div class="v">${pp.bowl}</div></div>
+      <div class="tile"><div class="k">Fielding</div><div class="v">${pp.field}</div></div>
+      <div class="tile"><div class="k">Top scorer</div><div class="v" style="font-size:17px;padding-top:6px">${best && best.total ? esc(best.name)+" · "+best.total : "—"}</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Player breakdown</h2>
+    <p class="muted small" style="margin-top:-6px">Tap a player for match-by-match detail.</p>
+    <div class="pl-head"><span>#</span><span>Player</span><span class="n">Bat</span><span class="n">Bowl</span><span class="n">Field</span><span class="n">Total</span></div>
+    ${roster.map(pl=>`<details class="pl"><summary><span class="pick">${pl.pick}</span><span><span class="pill ${pl.team}" style="margin-right:6px">${pl.team}</span>${esc(pl.name)}</span><span class="n">${sign(pl.bat)}</span><span class="n">${pl.bowl}</span><span class="n">${pl.field}</span><span class="n tot">${sign(pl.total)}</span></summary><div class="pl-detail">${playerDetail(pl)}</div></details>`).join("")}
+    <div class="pl-head" style="border:0;color:var(--ink);font-size:14px;text-transform:none;letter-spacing:0"><span></span><span><b>Total</b></span><span class="n"><b>${sign(pp.bat)}</b></span><span class="n"><b>${pp.bowl}</b></span><span class="n"><b>${pp.field}</b></span><span class="n"><b>${pp.total}</b></span></div>
+  </div>
+  ${matchRows?`<div class="card"><h2>Points by match</h2><table><tbody>${matchRows}</tbody></table></div>`:""}`;
+}
+DATA.people.forEach(renderPerson);
+
+const start = (location.hash||"").slice(1);
+show(TABS.some(t=>t.id===start) ? start : "leaderboard");
+</script>
+</body>
+</html>
