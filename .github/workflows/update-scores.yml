@@ -2,10 +2,11 @@ name: Update scores
 
 on:
   schedule:
-    # Every 3 hours: 00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, 21:00
-    # UTC (= UK time in Dec/Jan), in December and January. 8 checks x 10 hits
-    # = 80 of the 100 free daily CricketData hits. No-match days use nothing.
-    - cron: "0 0,3,6,9,12,15,18,21 * 12,1 *"
+    # Every 3 hours, at 13 minutes past: 00:13, 03:13, 06:13, 09:13, 12:13,
+    # 15:13, 18:13, 21:13 UTC (= UK time in Dec/Jan), in December and January.
+    # Not on the hour: GitHub is busiest then and often delays or drops runs.
+    # 8 checks x 10 hits = 80 of the 100 free daily CricketData hits.
+    - cron: "13 0,3,6,9,12,15,18,21 * 12,1 *"
   workflow_dispatch:
     inputs:
       refetch_all:
