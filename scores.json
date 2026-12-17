@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-17T11:50:23.000Z",
+ "updated": "2026-12-17T13:20:00.000Z",
  "matches": {
   "t1": {
    "status": "live",
-   "statusText": "Day 1 - Session 2: England chose to bat.",
+   "statusText": "Day 1 - Session 3: England chose to bat.",
    "xi": {
     "ENG": [
      "Emilio Gay",
@@ -36,7 +36,7 @@
     {
      "team": "ENG",
      "label": "England 1st innings",
-     "score": "201/2 (42.3 ov)",
+     "score": "244/4 (57.2 ov)",
      "batting": [
       {
        "p": "Emilio Gay",
@@ -66,21 +66,38 @@
       },
       {
        "p": "Asa Tribe",
-       "r": 14,
-       "b": 19,
-       "f": 3,
+       "r": 41,
+       "b": 74,
+       "f": 7,
        "s": 0,
        "out": false,
        "how": "not out"
       },
       {
        "p": "Joe Root",
-       "r": 4,
-       "b": 11,
+       "r": 19,
+       "b": 44,
        "f": 0,
        "s": 0,
-       "out": false,
-       "how": "not out"
+       "out": true,
+       "how": "c †Rickelton b Nortje",
+       "kind": "catch",
+       "fielders": [
+        "Ryan Rickelton"
+       ]
+      },
+      {
+       "p": "Harry Brook",
+       "r": 0,
+       "b": 1,
+       "f": 0,
+       "s": 0,
+       "out": true,
+       "how": "c Markram b Nortje",
+       "kind": "catch",
+       "fielders": [
+        "Aiden Markram"
+       ]
       }
      ],
      "bowling": [
@@ -93,37 +110,37 @@
       },
       {
        "p": "Marco Jansen",
-       "o": "9.3",
-       "m": 3,
-       "r": 43,
+       "o": "12",
+       "m": 4,
+       "r": 45,
        "w": 0
       },
       {
        "p": "Wiaan Mulder",
-       "o": "4",
+       "o": "9",
        "m": 0,
-       "r": 25,
+       "r": 39,
        "w": 0
       },
       {
        "p": "Anrich Nortje",
-       "o": "10",
+       "o": "11.2",
        "m": 1,
-       "r": 42,
-       "w": 1
+       "r": 43,
+       "w": 3
       },
       {
        "p": "Simon Harmer",
-       "o": "7",
+       "o": "13",
        "m": 0,
-       "r": 32,
+       "r": 57,
        "w": 1
       }
      ]
     }
    ],
    "source": "cricinfo",
-   "fetchedAt": "2026-12-17T11:50:23.000Z"
+   "fetchedAt": "2026-12-17T13:20:00.000Z"
   }
  },
  "ids": {
