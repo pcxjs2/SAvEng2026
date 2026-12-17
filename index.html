@@ -134,7 +134,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding-bottom:30px}
   </div>
 </header>
 <main class="wrap" id="main"></main>
-<footer>Points worked out from the ESPNcricinfo scorecards. James · Ben · Richard</footer>
+<footer>Scores from CricketData.org, points worked out here. James · Ben · Richard</footer>
 
 <script>
 /* =====================================================================
@@ -214,10 +214,23 @@ function bowlingPts(row, R){
 }
 
 // Returns { normName: {name, bat, bowl, field, batLines[], bowlLines[], fieldLines[]} } for one match
+// Match a scorecard name to a drafted player: exact, then "J Root" style, then unique surname
+function resolveName(name, draft){
+  const n = norm(name);
+  const names = draft.map(d=>d[1]);
+  if(names.some(x=>norm(x)===n)) return names.find(x=>norm(x)===n);
+  const parts = n.replace(/[^a-z\s-]/g,"").split(/\s+/).filter(Boolean);
+  const last = parts[parts.length-1], first = parts[0]||"";
+  const sameLast = names.filter(x=>{const p = norm(x).split(/\s+/); return p[p.length-1]===last;});
+  const withInitial = sameLast.filter(x=>norm(x)[0]===first[0]);
+  if(withInitial.length===1) return withInitial[0];
+  if(sameLast.length===1) return sameLast[0];
+  return name;
+}
 function matchStats(m){
-  const R = rulesFor(m), out = {};
-  const get = name => {
-    const k = norm(name);
+  const R = rulesFor(m), out = {}, draft = draftFor(m);
+  const get = raw => {
+    const name = resolveName(raw, draft), k = norm(name);
     return out[k] || (out[k] = {name, bat:0, bowl:0, field:0, batLines:[], bowlLines:[], fieldLines:[]});
   };
   (m.innings||[]).forEach(inn=>{
@@ -236,6 +249,16 @@ function matchStats(m){
       const pts = bowlingPts(row, R), s = get(row.p);
       s.bowl += pts.total;
       s.bowlLines.push({inn:inn.label, row, pts});
+    });
+    // Fielding list (from the CricketData feed): counts per fielder
+    (inn.fielding||[]).forEach(row=>{
+      const s = get(row.p);
+      ["catch","stumping","runout"].forEach(kind=>{
+        const n = Number(row[kind])||0;
+        if(!n) return;
+        s.field += n*R[kind];
+        s.fieldLines.push({inn:inn.label, kind, count:n, pts:n*R[kind]});
+      });
     });
   });
   (OVERRIDES.adjustments||[]).filter(a=>a.match===m.id && a.player).forEach(a=>{
@@ -335,7 +358,10 @@ const $ = (h)=>{const d=document.createElement("div"); d.innerHTML=h.trim(); ret
 const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const sign = n => n<0 ? `<span class="neg">${n}</span>` : n;
 const colorOf = name => (DATA.people.find(p=>p.name===name)||{}).color || "var(--muted)";
-const playedIn = (m, name) => m.xi && [...(m.xi.ENG||[]),...(m.xi.SA||[])].some(x=>norm(x)===norm(name));
+// With a team sheet: was the player in the XI? Without one: has he appeared in the scorecard?
+const playedIn = (m, name) => m.xi
+  ? [...(m.xi.ENG||[]),...(m.xi.SA||[])].some(x=>norm(resolveName(x, draftFor(m)))===norm(name))
+  : !!(S && S.perMatch[m.id] && S.perMatch[m.id][norm(name)]);
 
 const TABS = [
   {id:"rules", label:"Rules"},
@@ -414,7 +440,7 @@ function matchPersonTotals(m){
 }
 function renderGames(){
   const sec = document.getElementById("games");
-  sec.innerHTML = `<div class="card" style="padding:14px 18px"><span class="muted small">Tap a match to see every drafted player's points. Scores come from the ESPNcricinfo scorecard.</span></div>`;
+  sec.innerHTML = `<div class="card" style="padding:14px 18px"><span class="muted small">Tap a match to see every drafted player's points. Scores update about every 90 minutes during play.</span></div>`;
   DATA.matches.forEach((m,i)=>{
     const tot = matchPersonTotals(m);
     const pill = `<span class="pill ${m.status}">${m.status==="live"?"Live":m.status==="result"?"Result":"Upcoming"}</span>`;
@@ -434,7 +460,7 @@ function renderGames(){
         ${rows.map(r=>`<tr><td><span class="flag">${r.d[2]}</span>${esc(r.d[1])}</td><td style="color:${colorOf(r.d[3])};font-weight:600">${r.d[3]}</td>
           <td class="n">${sign(r.s?r.s.bat:0)}</td><td class="n">${r.s?r.s.bowl:0}</td><td class="n">${r.s?r.s.field:0}</td><td class="n"><b>${sign(r.tot)}</b></td></tr>`).join("")}
         </tbody></table>
-        ${(()=>{const out = draft.filter(d=>d[3] && !playedIn(m,d[1])); return out.length?`<p class="muted small" style="margin-top:10px">Not playing: ${out.map(d=>esc(d[1])+" ("+d[3]+")").join(", ")}</p>`:"";})()}
+        ${(()=>{const out = draft.filter(d=>d[3] && !playedIn(m,d[1])); return out.length?`<p class="muted small" style="margin-top:10px">${m.xi?"Not playing":"Not in the scorecard yet"}: ${out.map(d=>esc(d[1])+" ("+d[3]+")").join(", ")}</p>`:"";})()}
         ${m.url?`<p class="small" style="margin-top:8px"><a href="${m.url}" target="_blank" rel="noopener">Full scorecard on ESPNcricinfo ↗</a></p>`:""}
       </div>`;
     } else {
@@ -509,7 +535,7 @@ function playerDetail(pl){
   return ms.map(m=>{
     const s = pl.matches[m.id];
     if(!s){
-      return `<p><b>${m.name}</b> — <span class="muted">${playedIn(m,pl.name)?"Played, no points yet":"Did not play"}</span></p>`;
+      return `<p><b>${m.name}</b> — <span class="muted">${playedIn(m,pl.name)?"Played, no points yet":(m.xi?"Did not play":"Not in the scorecard yet")}</span></p>`;
     }
     const lines = [];
     s.batLines.forEach(l=>{
@@ -525,7 +551,9 @@ function playerDetail(pl){
       lines.push(`<tr><td>Bowl · ${esc(l.inn)}</td><td>${r.o}-${r.m}-${r.r}-${r.w}</td><td class="muted">${r.w} wkts × 25${r.m?` + ${r.m} maidens × 5`:""}</td><td class="n"><b>${l.pts.total}</b></td></tr>`);
     });
     s.fieldLines.forEach(l=>{
-      lines.push(`<tr><td>Field · ${esc(l.inn)}</td><td>${{catch:"Catch",stumping:"Stumping",runout:"Run out"}[l.kind]} — ${esc(l.victim)}</td><td></td><td class="n"><b>${l.pts}</b></td></tr>`);
+      const label = {catch:"Catch",stumping:"Stumping",runout:"Run out"}[l.kind];
+      const what = l.victim ? `${label} — ${esc(l.victim)}` : `${l.count} ${l.count>1 ? {catch:"catches",stumping:"stumpings",runout:"run outs"}[l.kind] : label.toLowerCase()}`;
+      lines.push(`<tr><td>Field · ${esc(l.inn)}</td><td>${what}</td><td></td><td class="n"><b>${l.pts}</b></td></tr>`);
     });
     (s.adjLines||[]).forEach(a=>{
       lines.push(`<tr><td>Correction</td><td>${esc(a.note||"Manual adjustment")}</td><td class="muted">${esc(a.category||"field")}</td><td class="n"><b>${sign(Number(a.points)||0)}</b></td></tr>`);
