@@ -96,10 +96,15 @@ function isFinished(d) {
 export function transform(d) {
   const countByTeam = {};
   const innings = (d.scorecard || []).map((inn) => {
-    const teamName = String(inn.inning || "").replace(/\s+inning.*$/i, "").trim();
+    const teamName = String(inn.inning || "").replace(/\s+inning.*$/i, "").trim().replace(/\b\w/g, (c) => c.toUpperCase());
     const code = teamCode(teamName);
     countByTeam[code] = (countByTeam[code] || 0) + 1;
-    const t = inn.totals || {};
+    // Totals: from the innings, or else from the match's score summary
+    let t = inn.totals || {};
+    if (t.R === undefined) {
+      const sc = (d.score || []).find((x) => String(x.inning || "").toLowerCase() === String(inn.inning || "").toLowerCase());
+      if (sc) t = { R: sc.r, W: sc.w, O: sc.o };
+    }
     const score = t.R !== undefined ? `${t.R}${t.W >= 10 ? "" : "/" + (t.W ?? 0)} (${t.O ?? 0} ov)` : "";
     const batting = (inn.batting || []).filter((b) => b.batsman).map((b) => {
       const how = String(b["dismissal-text"] || b.dismissal || "").trim();
@@ -117,6 +122,17 @@ export function transform(d) {
   });
   const status = isFinished(d) ? "result" : (innings.length || d.matchStarted ? "live" : "upcoming");
   return { status, statusText: d.status || "", innings };
+}
+
+// How far through the match a scorecard is: innings played, then balls bowled
+function progress(m) {
+  const inns = m?.innings || [];
+  let balls = 0;
+  for (const inn of inns) for (const b of inn.bowling || []) {
+    const [o, x] = String(b.o || "0").split(".");
+    balls += (+o || 0) * 6 + (+x || 0);
+  }
+  return inns.length * 1e6 + balls;
 }
 
 async function main() {
@@ -157,6 +173,10 @@ async function main() {
       const d = await call("match_scorecard", { id });
       const next = { ...transform(d), source: "cricketdata" };
       const prev = saved.matches[fx.id];
+      if (prev && prev.status !== "result" && progress(next) < progress(prev)) {
+        console.log(`${fx.name}: CricketData is behind the saved scores, keeping those`);
+        continue;
+      }
       const strip = (x) => x && JSON.stringify({ ...x, fetchedAt: undefined });
       if (strip(prev) !== strip(next)) {
         saved.matches[fx.id] = { ...next, fetchedAt: new Date().toISOString() };
