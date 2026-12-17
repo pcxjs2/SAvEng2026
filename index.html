@@ -134,7 +134,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding-bottom:30px}
   </div>
 </header>
 <main class="wrap" id="main"></main>
-<footer>Scores from CricketData.org, points worked out here. James · Ben · Richard</footer>
+<footer>Scores updated every three hours from CricketData.org. James · Ben · Richard</footer>
 
 <script>
 /* =====================================================================
@@ -379,7 +379,7 @@ function setUpdated(){
     txt += d.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
   } else txt += "not yet";
   if(live) txt += ` · ${live.name}: ${live.innings.map(i=>i.score && (i.team+" "+i.score)).filter(Boolean).slice(-1)[0]||""} · ${live.statusText||""}`;
-  document.getElementById("updated").textContent = txt + " · refreshes automatically during play";
+  document.getElementById("updated").textContent = txt + " · scores updated every three hours from CricketData.org";
 }
 const nav = document.getElementById("nav"), main = document.getElementById("main");
 TABS.forEach(t=>{
@@ -440,7 +440,7 @@ function matchPersonTotals(m){
 }
 function renderGames(){
   const sec = document.getElementById("games");
-  sec.innerHTML = `<div class="card" style="padding:14px 18px"><span class="muted small">Tap a match to see every drafted player's points. Scores update every 3 hours.</span></div>`;
+  sec.innerHTML = `<div class="card" style="padding:14px 18px"><span class="muted small">Tap a match to see every drafted player's points. Scores updated every three hours from CricketData.org.</span></div>`;
   DATA.matches.forEach((m,i)=>{
     const tot = matchPersonTotals(m);
     const pill = `<span class="pill ${m.status}">${m.status==="live"?"Live":m.status==="result"?"Result":"Upcoming"}</span>`;
