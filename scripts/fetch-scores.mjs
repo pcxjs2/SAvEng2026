@@ -41,7 +41,9 @@ function isOurMatch(m, fx) {
   const teams = (m.teams || []).join(" ") + " " + (m.name || "");
   if (/women|\bxi\b|invitation|under-?19|\bu19\b|\blions\b|\b'a'\b/i.test(teams)) return false;
   if (!/england/i.test(teams) || !/south africa/i.test(teams)) return false;
-  if (String(m.matchType || "").toLowerCase() !== fx.format.toLowerCase()) return false;
+  // matchType isn't always filled in, so fall back to the match name ("1st Test", "2nd ODI")
+  const type = String(m.matchType || (/\btest\b/i.test(m.name || "") ? "test" : /\bodi\b/i.test(m.name || "") ? "odi" : "")).toLowerCase();
+  if (type !== fx.format.toLowerCase()) return false;
   const date = m.date || String(m.dateTimeGMT || "").slice(0, 10);
   return !!date && dayDiff(date, fx.start) <= 1;
 }
