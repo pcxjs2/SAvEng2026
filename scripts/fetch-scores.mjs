@@ -1,7 +1,8 @@
-// Fetches ESPNcricinfo scorecards for the matches in matches.json and saves
-// the raw stats to scores.json. The web page works out fantasy points itself.
+// Fetches scorecards from the CricketData.org API (api.cricapi.com) for the
+// matches in matches.json and saves the raw stats to scores.json.
+// The web page works out the fantasy points itself.
 //
-// Run: node scripts/fetch-scores.mjs
+// Run: CRICKETDATA_API_KEY=xxxx node scripts/fetch-scores.mjs
 // Env: REFETCH_ALL=true  -> also re-fetch matches that have already finished
 
 import { readFile, writeFile } from "node:fs/promises";
@@ -11,104 +12,126 @@ import path from "node:path";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MATCHES_FILE = path.join(ROOT, "matches.json");
 const SCORES_FILE = path.join(ROOT, "scores.json");
+const API = process.env.CRICKETDATA_BASE || "https://api.cricapi.com/v1";
+const KEY = process.env.CRICKETDATA_API_KEY || "";
 const REFETCH_ALL = String(process.env.REFETCH_ALL || "").toLowerCase() === "true";
+const SCORECARD_COST = 10; // scorecard calls cost 10 hits on the free plan
 
+const TEAM_CODES = { "england": "ENG", "south africa": "SA" };
 const ORD = ["", "1st", "2nd", "3rd", "4th"];
-const STATE = { PRE: "upcoming", LIVE: "live", POST: "result" };
+const teamCode = (name) => TEAM_CODES[String(name || "").toLowerCase().trim()] || String(name || "").slice(0, 3).toUpperCase();
 
-function fielderKind(shortText) {
-  const s = String(shortText || "").toLowerCase();
-  if (s.includes("stump")) return "stumping";
-  if (s.includes("run out")) return "runout";
-  if (s.includes("caught")) return "catch";
-  return null;
-}
+let hits = { today: 0, limit: 100 };
 
-// Turn Cricinfo's page data into the compact shape the app reads.
-export function transform(data) {
-  const m = data.match;
-  const c = data.content || {};
-  const xi = {};
-  for (const tp of c.matchPlayers?.teamPlayers || []) {
-    if (tp.type && tp.type !== "PLAYING") continue;
-    xi[tp.team.abbreviation] = (tp.players || []).map((p) => p.player?.longName).filter(Boolean);
+async function call(endpoint, params) {
+  const qs = new URLSearchParams({ apikey: KEY, offset: "0", ...params });
+  const res = await fetch(`${API}/${endpoint}?${qs}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status} from CricketData (${endpoint})`);
+  const json = await res.json();
+  if (json.info) hits = { today: json.info.hitsToday ?? hits.today, limit: json.info.hitsLimit ?? hits.limit };
+  if (json.status !== "success") {
+    throw new Error(`CricketData said "${json.status}" for ${endpoint}: ${json.reason || json.message || JSON.stringify(json.info || {})}`);
   }
-  const countByTeam = {};
-  const innings = (c.innings || []).map((inn) => {
-    const abbr = inn.team?.abbreviation;
-    countByTeam[abbr] = (countByTeam[abbr] || 0) + 1;
-    const allOut = inn.wickets >= 10;
-    const score = `${inn.runs ?? 0}${allOut ? "" : "/" + (inn.wickets ?? 0)} (${inn.overs ?? 0} ov)`;
-    const batting = (inn.inningBatsmen || [])
-      .filter((b) => b.battedType === "yes" && b.player)
-      .map((b) => {
-        const row = {
-          p: b.player.longName, id: b.player.id,
-          r: b.runs ?? 0, b: b.balls ?? 0, f: b.fours ?? 0, s: b.sixes ?? 0,
-          out: !!b.isOut, how: (b.dismissalText?.long || b.dismissalText?.short || "").trim(),
-        };
-        const kind = b.isOut ? fielderKind(b.dismissalText?.short) : null;
-        if (kind) {
-          let fielders = (b.dismissalFielders || []).map((f) => f.player?.longName).filter(Boolean);
-          if (!fielders.length && kind === "catch" && b.dismissalBowler) fielders = [b.dismissalBowler.longName]; // caught & bowled
-          if (fielders.length) { row.kind = kind; row.fielders = fielders; }
-        }
-        return row;
-      });
-    const bowling = (inn.inningBowlers || [])
-      .filter((b) => b.player && (b.bowledType === "yes" || b.overs > 0))
-      .map((b) => ({ p: b.player.longName, id: b.player.id, o: String(b.overs ?? 0), m: b.maidens ?? 0, r: b.conceded ?? 0, w: b.wickets ?? 0 }));
-    return { team: abbr, label: `${inn.team?.longName || abbr} ${ORD[countByTeam[abbr]] || ""} innings`, score, batting, bowling };
-  });
-  return { status: STATE[m.state] || "live", statusText: m.statusText || m.status || "", xi, innings };
+  return json.data;
 }
 
-async function fetchMatch(url) {
-  const res = await fetch(url, {
-    headers: {
-      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
-      "Accept": "text/html,application/xhtml+xml",
-      "Accept-Language": "en-GB,en;q=0.9",
-    },
-    redirect: "follow",
+// Find CricketData's ids for our fixtures (done once, then kept in scores.json)
+async function lookupIds(fixtures) {
+  const found = {};
+  const series = await call("series", { search: "South Africa" });
+  const candidates = (series || []).filter((s) => /england/i.test(s.name) && /south africa/i.test(s.name));
+  for (const s of candidates) {
+    const info = await call("series_info", { id: s.id });
+    for (const m of info?.matchList || []) {
+      const fx = fixtures.find((f) => !found[f.id] && f.start === m.date && f.format.toLowerCase() === String(m.matchType).toLowerCase());
+      if (fx) found[fx.id] = m.id;
+    }
+    if (fixtures.every((f) => found[f.id])) break;
+  }
+  return found;
+}
+
+function isFinished(d) {
+  if (d.matchEnded === true) return true;
+  return /\bwon by\b|match drawn|\bdrawn\b|match tied|no result|abandoned/i.test(d.status || "");
+}
+
+// Turn CricketData's scorecard into the compact shape the app reads.
+export function transform(d) {
+  const countByTeam = {};
+  const innings = (d.scorecard || []).map((inn) => {
+    const teamName = String(inn.inning || "").replace(/\s+inning.*$/i, "").trim();
+    const code = teamCode(teamName);
+    countByTeam[code] = (countByTeam[code] || 0) + 1;
+    const t = inn.totals || {};
+    const score = t.R !== undefined ? `${t.R}${t.W >= 10 ? "" : "/" + (t.W ?? 0)} (${t.O ?? 0} ov)` : "";
+    const batting = (inn.batting || []).filter((b) => b.batsman).map((b) => {
+      const how = String(b["dismissal-text"] || b.dismissal || "").trim();
+      const notOut = !how || /not out|batting|retired hurt|absent/i.test(how);
+      return { p: b.batsman.name, r: +b.r || 0, b: +b.b || 0, f: +b["4s"] || 0, s: +b["6s"] || 0, out: !notOut, how: how || "not out" };
+    });
+    const bowling = (inn.bowling || []).filter((b) => b.bowler).map((b) => ({
+      p: b.bowler.name, o: String(b.o ?? 0), m: +b.m || 0, r: +b.r || 0, w: +b.w || 0,
+    }));
+    const fielding = (inn.catching || []).filter((c) => c.catcher?.name).map((c) => ({
+      p: c.catcher.name.replace(/^sub\s*\(?|\)$/gi, "").trim(),
+      catch: (+c.catch || 0) + (+c.cb || 0), stumping: +c.stumped || 0, runout: +c.runout || 0,
+    })).filter((f) => f.catch || f.stumping || f.runout);
+    return { team: code, label: `${teamName || code} ${ORD[countByTeam[code]] || ""} innings`, score, batting, bowling, fielding };
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);
-  const html = await res.text();
-  const hit = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
-  if (!hit) throw new Error(`No scorecard data found on ${url} (Cricinfo may have changed its page)`);
-  const data = JSON.parse(hit[1])?.props?.appPageProps?.data;
-  if (!data?.match) throw new Error(`Scorecard data on ${url} is not in the expected shape`);
-  return transform(data);
+  const status = isFinished(d) ? "result" : (innings.length || d.matchStarted ? "live" : "upcoming");
+  return { status, statusText: d.status || "", innings };
 }
 
 async function main() {
+  if (!KEY) { console.error("No API key. Add CRICKETDATA_API_KEY as a repository secret."); process.exit(1); }
   const fixtures = JSON.parse(await readFile(MATCHES_FILE, "utf8"));
   let saved = { updated: null, matches: {} };
   try { saved = JSON.parse(await readFile(SCORES_FILE, "utf8")); } catch { /* first run */ }
+  saved.ids = saved.ids || {};
 
   const today = new Date().toISOString().slice(0, 10);
+  const due = fixtures.filter((fx) => {
+    if (fx.start && fx.start > today) return false;
+    const prev = saved.matches[fx.id];
+    if (prev && prev.status === "result" && prev.source === "cricketdata" && !REFETCH_ALL) return false;
+    return true;
+  });
+  if (!due.length) { console.log("Nothing in play today."); return; }
+
   const errors = [];
   let changed = false;
 
-  for (const fx of fixtures) {
-    if (!fx.url) continue;
-    if (fx.start && fx.start > today) { console.log(`${fx.name}: not started yet`); continue; }
-    const prev = saved.matches[fx.id];
-    if (prev && prev.status === "result" && !REFETCH_ALL) { console.log(`${fx.name}: finished, skipping`); continue; }
+  if (due.some((fx) => !saved.ids[fx.id])) {
     try {
-      const next = await fetchMatch(fx.url);
-      const before = JSON.stringify(prev ? { ...prev, fetchedAt: undefined } : null);
-      if (before !== JSON.stringify({ ...next, fetchedAt: undefined })) {
+      Object.assign(saved.ids, await lookupIds(fixtures));
+      changed = true;
+      console.log("Match ids:", JSON.stringify(saved.ids));
+    } catch (e) { errors.push(`Finding the matches: ${e.message}`); }
+  }
+
+  for (const fx of due) {
+    const id = saved.ids[fx.id];
+    if (!id) { errors.push(`${fx.name}: not found on CricketData yet`); continue; }
+    if (hits.today && hits.today + SCORECARD_COST > hits.limit) {
+      console.log(`${fx.name}: skipped, today's free API allowance is used up (${hits.today}/${hits.limit})`);
+      continue;
+    }
+    try {
+      const d = await call("match_scorecard", { id });
+      const next = { ...transform(d), source: "cricketdata" };
+      const prev = saved.matches[fx.id];
+      const strip = (x) => x && JSON.stringify({ ...x, fetchedAt: undefined });
+      if (strip(prev) !== strip(next)) {
         saved.matches[fx.id] = { ...next, fetchedAt: new Date().toISOString() };
         changed = true;
         console.log(`${fx.name}: updated (${next.statusText})`);
-      } else {
-        console.log(`${fx.name}: no change`);
-      }
+      } else console.log(`${fx.name}: no change`);
     } catch (e) {
       errors.push(`${fx.name}: ${e.message}`);
     }
   }
+  console.log(`API hits used today: ${hits.today}/${hits.limit}`);
 
   if (changed) {
     saved.updated = new Date().toISOString();
