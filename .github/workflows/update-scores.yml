@@ -1,0 +1,49 @@
+name: Update scores
+
+on:
+  schedule:
+    # Every 20 minutes, 07:00–20:59 UTC, in December and January.
+    # The script itself skips matches that haven't started or are finished.
+    - cron: "*/20 7-20 * 12,1 *"
+  workflow_dispatch:
+    inputs:
+      refetch_all:
+        description: "Re-fetch finished matches too"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-scores
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch scorecards
+        run: node scripts/fetch-scores.mjs
+        env:
+          REFETCH_ALL: ${{ inputs.refetch_all }}
+
+      - name: Save scores.json
+        if: success() || failure()
+        run: |
+          if git diff --quiet -- scores.json; then
+            echo "No changes to save"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scores.json
+          git commit -m "Update scores"
+          git pull --rebase
+          git push
