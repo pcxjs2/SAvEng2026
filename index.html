@@ -193,7 +193,7 @@ const DATA = {
 const RULES = {
   Test: {
     run:1, four:1, six:2, fifty:25, duck:-10,
-    wicket:25, maiden:5,
+    wicket:25, wicketStep:10, wicketStepAfter:2, maiden:5,
     catch:10, stumping:10, runout:10
   }
 };
@@ -209,7 +209,10 @@ function battingPts(row, R){
   return {runs, fours, sixes, fifties, duck, total: runs+fours+sixes+fifties+duck};
 }
 function bowlingPts(row, R){
-  const wk = row.w*R.wicket, md = row.m*R.maiden;
+  // 1st and 2nd wicket in an innings = 25 each; from the 3rd, each is worth 10 more than the last (35, 45, 55...)
+  let wk = 0;
+  for(let k=1; k<=row.w; k++) wk += R.wicket + Math.max(0, k-R.wicketStepAfter)*R.wicketStep;
+  const md = row.m*R.maiden;
   return {wk, md, total: wk+md};
 }
 
@@ -408,7 +411,8 @@ document.getElementById("rules").innerHTML = `
     <li><span>Duck</span><b class="neg">−10</b></li>
   </ul></div>
   <div class="card"><h2>Bowling</h2><ul class="rule-list">
-    <li><span>Per wicket</span><b>25 pts</b></li>
+    <li><span>1st and 2nd wicket in an innings</span><b>25 pts each</b></li>
+    <li><span>Each wicket after the 2nd in an innings</span><b>+10 on the one before</b></li>
     <li><span>Per maiden over</span><b>5 pts</b></li>
   </ul></div>
   <div class="card"><h2>Fielding</h2><ul class="rule-list">
@@ -548,7 +552,7 @@ function playerDetail(pl){
     });
     s.bowlLines.forEach(l=>{
       const r=l.row;
-      lines.push(`<tr><td>Bowl · ${esc(l.inn)}</td><td>${r.o}-${r.m}-${r.r}-${r.w}</td><td class="muted">${r.w} wkts × 25${r.m?` + ${r.m} maidens × 5`:""}</td><td class="n"><b>${l.pts.total}</b></td></tr>`);
+      lines.push(`<tr><td>Bowl · ${esc(l.inn)}</td><td>${r.o}-${r.m}-${r.r}-${r.w}</td><td class="muted">${r.w} wkts = ${l.pts.wk}${r.m?` + ${r.m} maidens × 5`:""}</td><td class="n"><b>${l.pts.total}</b></td></tr>`);
     });
     s.fieldLines.forEach(l=>{
       const label = {catch:"Catch",stumping:"Stumping",runout:"Run out"}[l.kind];
