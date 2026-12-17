@@ -36,17 +36,51 @@ async function call(endpoint, params) {
 }
 
 // Find CricketData's ids for our fixtures (done once, then kept in scores.json)
-async function lookupIds(fixtures) {
+const dayDiff = (a, b) => Math.abs((Date.parse(a) - Date.parse(b)) / 86400000);
+function isOurMatch(m, fx) {
+  const teams = (m.teams || []).join(" ") + " " + (m.name || "");
+  if (/women|\bxi\b|invitation|under-?19|\bu19\b|\blions\b|\b'a'\b/i.test(teams)) return false;
+  if (!/england/i.test(teams) || !/south africa/i.test(teams)) return false;
+  if (String(m.matchType || "").toLowerCase() !== fx.format.toLowerCase()) return false;
+  const date = m.date || String(m.dateTimeGMT || "").slice(0, 10);
+  return !!date && dayDiff(date, fx.start) <= 1;
+}
+async function lookupIds(fixtures, wanted) {
   const found = {};
-  const series = await call("series", { search: "South Africa" });
-  const candidates = (series || []).filter((s) => /england/i.test(s.name) && /south africa/i.test(s.name));
-  for (const s of candidates) {
-    const info = await call("series_info", { id: s.id });
-    for (const m of info?.matchList || []) {
-      const fx = fixtures.find((f) => !found[f.id] && f.start === m.date && f.format.toLowerCase() === String(m.matchType).toLowerCase());
+  const seen = [];
+  const take = (list) => {
+    for (const m of list || []) {
+      seen.push(`${m.date || m.dateTimeGMT} ${m.matchType} ${m.name}`);
+      const fx = wanted.find((f) => !found[f.id] && isOurMatch(m, f));
       if (fx) found[fx.id] = m.id;
     }
-    if (fixtures.every((f) => found[f.id])) break;
+  };
+  // 1) Matches in progress (cheap: 1 hit a page)
+  for (let offset = 0; offset < 75 && wanted.some((f) => !found[f.id]); offset += 25) {
+    const qs = { offset: String(offset) };
+    const list = await call("currentMatches", qs);
+    take(list);
+    if (!list || list.length < 25) break;
+  }
+  // 2) The series' fixture list
+  if (wanted.some((f) => !found[f.id])) {
+    for (const search of ["England tour of South Africa", "South Africa vs England", "England in South Africa"]) {
+      const series = (await call("series", { search })) || [];
+      const hit = series.find((s) => /england/i.test(s.name) && /south africa/i.test(s.name) && !/women|lions|u19|under/i.test(s.name) && /2026|2027|26|27/.test(s.name));
+      if (!hit) continue;
+      const info = await call("series_info", { id: hit.id });
+      take(info?.matchList);
+      // While we're here, also pick up ids for later fixtures
+      for (const m of info?.matchList || []) {
+        const fx = fixtures.find((f) => !found[f.id] && isOurMatch(m, f));
+        if (fx) found[fx.id] = m.id;
+      }
+      break;
+    }
+  }
+  if (wanted.some((f) => !found[f.id])) {
+    const rel = seen.filter((s) => /england|south africa/i.test(s)).slice(0, 40);
+    console.log("Matches CricketData listed (for checking):\n  " + (rel.length ? rel.join("\n  ") : "(none mentioning England or South Africa)"));
   }
   return found;
 }
@@ -104,8 +138,8 @@ async function main() {
 
   if (due.some((fx) => !saved.ids[fx.id])) {
     try {
-      Object.assign(saved.ids, await lookupIds(fixtures));
-      changed = true;
+      const ids = await lookupIds(fixtures, due.filter((fx) => !saved.ids[fx.id]));
+      if (Object.keys(ids).length) { Object.assign(saved.ids, ids); changed = true; }
       console.log("Match ids:", JSON.stringify(saved.ids));
     } catch (e) { errors.push(`Finding the matches: ${e.message}`); }
   }
