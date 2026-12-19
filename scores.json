@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-19T14:58:42.136Z",
+ "updated": "2026-12-19T19:06:10.337Z",
  "matches": {
   "t1": {
    "status": "live",
-   "statusText": "Day 3: 3rd Session - South Africa need 433 runs",
+   "statusText": "Day 3: Stumps - South Africa need 391 runs",
    "innings": [
     {
      "team": "ENG",
@@ -445,7 +445,7 @@
     }
    ],
    "source": "cricketdata",
-   "fetchedAt": "2026-12-19T14:58:42.135Z"
+   "fetchedAt": "2026-12-19T19:06:10.336Z"
   }
  },
  "ids": {
