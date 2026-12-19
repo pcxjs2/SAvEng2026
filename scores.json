@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-19T00:28:13.407Z",
+ "updated": "2026-12-19T09:08:36.238Z",
  "matches": {
   "t1": {
    "status": "live",
-   "statusText": "Day 2: Stumps - England lead by 310 runs",
+   "statusText": "Day 3: 1st Session - England lead by 354 runs",
    "innings": [
     {
      "team": "ENG",
@@ -358,7 +358,7 @@
     {
      "team": "ENG",
      "label": "England 2nd innings",
-     "score": "88/2 (20 ov)",
+     "score": "132/4 (31.2 ov)",
      "batting": [
       {
        "p": "Emilio Gay",
@@ -445,7 +445,7 @@
     }
    ],
    "source": "cricketdata",
-   "fetchedAt": "2026-12-19T00:28:13.407Z"
+   "fetchedAt": "2026-12-19T09:08:36.238Z"
   }
  },
  "ids": {
