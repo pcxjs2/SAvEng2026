@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T19:44:59.716Z",
+ "updated": "2026-12-19T00:28:13.407Z",
  "matches": {
   "t1": {
    "status": "live",
@@ -93,37 +93,37 @@
       },
       {
        "p": "Ollie Robinson",
-       "r": 23,
-       "b": 30,
-       "f": 4,
+       "r": 47,
+       "b": 48,
+       "f": 8,
        "s": 0,
        "out": false,
-       "how": "batting"
+       "how": "not out"
       },
       {
        "p": "Sonny Baker",
-       "r": 1,
-       "b": 4,
-       "f": 0,
+       "r": 6,
+       "b": 24,
+       "f": 1,
        "s": 0,
-       "out": false,
-       "how": "batting"
+       "out": true,
+       "how": "c Aiden Markram b Marco Jansen"
       }
      ],
      "bowling": [
       {
        "p": "Kagiso Rabada",
-       "o": "18",
+       "o": "21",
        "m": 0,
-       "r": 87,
+       "r": 94,
        "w": 0
       },
       {
        "p": "Marco Jansen",
-       "o": "15",
+       "o": "16.2",
        "m": 4,
-       "r": 49,
-       "w": 0
+       "r": 51,
+       "w": 1
       },
       {
        "p": "Wiaan Mulder",
@@ -134,9 +134,9 @@
       },
       {
        "p": "Anrich Nortje",
-       "o": "19",
+       "o": "21",
        "m": 2,
-       "r": 75,
+       "r": 96,
        "w": 6
       },
       {
@@ -150,7 +150,7 @@
      "fielding": [
       {
        "p": "Aiden Markram",
-       "catch": 3,
+       "catch": 4,
        "stumping": 0,
        "runout": 0
       },
@@ -173,10 +173,279 @@
        "runout": 0
       }
      ]
+    },
+    {
+     "team": "SOU",
+     "label": "South Africa,England 1st innings",
+     "score": "150 (50.5 ov)",
+     "batting": [
+      {
+       "p": "Aiden Markram",
+       "r": 17,
+       "b": 18,
+       "f": 3,
+       "s": 0,
+       "out": true,
+       "how": "c Asa Tribe b Gus Atkinson"
+      },
+      {
+       "p": "Marques Ackerman",
+       "r": 2,
+       "b": 7,
+       "f": 0,
+       "s": 0,
+       "out": true,
+       "how": "c Jordan Cox b Ollie Robinson"
+      },
+      {
+       "p": "Zubayr Hamza",
+       "r": 1,
+       "b": 2,
+       "f": 0,
+       "s": 0,
+       "out": true,
+       "how": "c Jordan Cox b Gus Atkinson"
+      },
+      {
+       "p": "Temba Bavuma",
+       "r": 19,
+       "b": 71,
+       "f": 2,
+       "s": 0,
+       "out": true,
+       "how": "c Jordan Cox b Sonny Baker"
+      },
+      {
+       "p": "Lhuan-dre Pretorius",
+       "r": 15,
+       "b": 27,
+       "f": 2,
+       "s": 0,
+       "out": true,
+       "how": "c Harry Brook b Jofra Archer"
+      },
+      {
+       "p": "Ryan Rickelton",
+       "r": 40,
+       "b": 59,
+       "f": 8,
+       "s": 0,
+       "out": true,
+       "how": "c Dan Lawrence b Sonny Baker"
+      },
+      {
+       "p": "Wiaan Mulder",
+       "r": 7,
+       "b": 18,
+       "f": 1,
+       "s": 0,
+       "out": true,
+       "how": "c Gus Atkinson b Ollie Robinson"
+      },
+      {
+       "p": "Marco Jansen",
+       "r": 0,
+       "b": 4,
+       "f": 0,
+       "s": 0,
+       "out": true,
+       "how": "c Jordan Cox b Sonny Baker"
+      },
+      {
+       "p": "Simon Harmer",
+       "r": 18,
+       "b": 46,
+       "f": 3,
+       "s": 0,
+       "out": true,
+       "how": "c Harry Brook b Dan Lawrence"
+      },
+      {
+       "p": "Kagiso Rabada",
+       "r": 25,
+       "b": 52,
+       "f": 5,
+       "s": 0,
+       "out": false,
+       "how": "not out"
+      },
+      {
+       "p": "Anrich Nortje",
+       "r": 0,
+       "b": 1,
+       "f": 0,
+       "s": 0,
+       "out": true,
+       "how": "run out (Emilio Gay)"
+      }
+     ],
+     "bowling": [
+      {
+       "p": "Ollie Robinson",
+       "o": "13",
+       "m": 5,
+       "r": 33,
+       "w": 2
+      },
+      {
+       "p": "Gus Atkinson",
+       "o": "14",
+       "m": 5,
+       "r": 47,
+       "w": 2
+      },
+      {
+       "p": "Dan Lawrence",
+       "o": "4",
+       "m": 1,
+       "r": 13,
+       "w": 1
+      },
+      {
+       "p": "Jofra Archer",
+       "o": "13.5",
+       "m": 5,
+       "r": 33,
+       "w": 1
+      },
+      {
+       "p": "Sonny Baker",
+       "o": "6",
+       "m": 1,
+       "r": 18,
+       "w": 3
+      }
+     ],
+     "fielding": [
+      {
+       "p": "Asa Tribe",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Jordan Cox",
+       "catch": 4,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Harry Brook",
+       "catch": 2,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Dan Lawrence",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Gus Atkinson",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Emilio Gay",
+       "catch": 0,
+       "stumping": 0,
+       "runout": 1
+      }
+     ]
+    },
+    {
+     "team": "ENG",
+     "label": "England 2nd innings",
+     "score": "88/2 (20 ov)",
+     "batting": [
+      {
+       "p": "Emilio Gay",
+       "r": 6,
+       "b": 14,
+       "f": 1,
+       "s": 0,
+       "out": true,
+       "how": "c Lhuan-dre Pretorius b Marco Jansen"
+      },
+      {
+       "p": "Ben Duckett",
+       "r": 21,
+       "b": 26,
+       "f": 2,
+       "s": 0,
+       "out": true,
+       "how": "b Anrich Nortje"
+      },
+      {
+       "p": "Asa Tribe",
+       "r": 35,
+       "b": 52,
+       "f": 4,
+       "s": 0,
+       "out": false,
+       "how": "batting"
+      },
+      {
+       "p": "Joe Root",
+       "r": 20,
+       "b": 29,
+       "f": 1,
+       "s": 0,
+       "out": false,
+       "how": "batting"
+      }
+     ],
+     "bowling": [
+      {
+       "p": "Kagiso Rabada",
+       "o": "7",
+       "m": 0,
+       "r": 22,
+       "w": 0
+      },
+      {
+       "p": "Marco Jansen",
+       "o": "4",
+       "m": 0,
+       "r": 16,
+       "w": 1
+      },
+      {
+       "p": "Wiaan Mulder",
+       "o": "3",
+       "m": 0,
+       "r": 14,
+       "w": 0
+      },
+      {
+       "p": "Anrich Nortje",
+       "o": "3",
+       "m": 0,
+       "r": 15,
+       "w": 1
+      },
+      {
+       "p": "Simon Harmer",
+       "o": "3",
+       "m": 0,
+       "r": 17,
+       "w": 0
+      }
+     ],
+     "fielding": [
+      {
+       "p": "Lhuan-dre Pretorius",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
+      }
+     ]
     }
    ],
    "source": "cricketdata",
-   "fetchedAt": "2026-12-18T19:44:59.716Z"
+   "fetchedAt": "2026-12-19T00:28:13.407Z"
   }
  },
  "ids": {
