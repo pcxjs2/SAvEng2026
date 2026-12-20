@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-20T12:08:12.127Z",
+ "updated": "2026-12-20T17:18:26.474Z",
  "matches": {
   "t1": {
-   "status": "live",
-   "statusText": "Day 4: 2nd Session - South Africa need 274 runs",
+   "status": "result",
+   "statusText": "England won by 218 runs",
    "innings": [
     {
      "team": "ENG",
@@ -525,7 +525,7 @@
     {
      "team": "SOU",
      "label": "South Africa,England 2nd innings",
-     "score": "277/5 (74.4 ov)",
+     "score": "332 (92.2 ov)",
      "batting": [
       {
        "p": "Aiden Markram",
@@ -619,7 +619,7 @@
     }
    ],
    "source": "cricketdata",
-   "fetchedAt": "2026-12-20T12:08:12.127Z"
+   "fetchedAt": "2026-12-20T17:18:26.474Z"
   }
  },
  "ids": {
