@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T19:06:10.337Z",
+ "updated": "2026-12-20T04:55:07.080Z",
  "matches": {
   "t1": {
    "status": "live",
@@ -380,57 +380,118 @@
       },
       {
        "p": "Asa Tribe",
-       "r": 35,
-       "b": 52,
+       "r": 36,
+       "b": 60,
        "f": 4,
        "s": 0,
-       "out": false,
-       "how": "batting"
+       "out": true,
+       "how": "c Ryan Rickelton b Marco Jansen"
       },
       {
        "p": "Joe Root",
+       "r": 148,
+       "b": 177,
+       "f": 15,
+       "s": 2,
+       "out": false,
+       "how": "not out"
+      },
+      {
+       "p": "Harry Brook",
+       "r": 9,
+       "b": 13,
+       "f": 2,
+       "s": 0,
+       "out": true,
+       "how": "c Ryan Rickelton b Kagiso Rabada"
+      },
+      {
+       "p": "Dan Lawrence",
+       "r": 24,
+       "b": 25,
+       "f": 3,
+       "s": 1,
+       "out": true,
+       "how": "c MJ Ackerman b Simon Harmer"
+      },
+      {
+       "p": "Jordan Cox",
+       "r": 30,
+       "b": 65,
+       "f": 5,
+       "s": 0,
+       "out": true,
+       "how": "c Temba Bavuma b Anrich Nortje"
+      },
+      {
+       "p": "Gus Atkinson",
+       "r": 12,
+       "b": 19,
+       "f": 2,
+       "s": 0,
+       "out": true,
+       "how": "c Ryan Rickelton b Anrich Nortje"
+      },
+      {
+       "p": "Jofra Archer",
+       "r": 0,
+       "b": 2,
+       "f": 0,
+       "s": 0,
+       "out": true,
+       "how": "c Zubayr Hamza b Simon Harmer"
+      },
+      {
+       "p": "Ollie Robinson",
        "r": 20,
-       "b": 29,
-       "f": 1,
+       "b": 36,
+       "f": 2,
        "s": 0,
        "out": false,
-       "how": "batting"
+       "how": "not out"
       }
      ],
      "bowling": [
       {
        "p": "Kagiso Rabada",
-       "o": "7",
-       "m": 0,
-       "r": 22,
-       "w": 0
-      },
-      {
-       "p": "Marco Jansen",
-       "o": "4",
-       "m": 0,
-       "r": 16,
+       "o": "16",
+       "m": 5,
+       "r": 38,
        "w": 1
       },
       {
+       "p": "Marco Jansen",
+       "o": "14",
+       "m": 2,
+       "r": 70,
+       "w": 2
+      },
+      {
        "p": "Wiaan Mulder",
-       "o": "3",
-       "m": 0,
-       "r": 14,
+       "o": "8",
+       "m": 2,
+       "r": 20,
        "w": 0
       },
       {
        "p": "Anrich Nortje",
-       "o": "3",
+       "o": "14",
        "m": 0,
-       "r": 15,
-       "w": 1
+       "r": 85,
+       "w": 3
       },
       {
        "p": "Simon Harmer",
-       "o": "3",
+       "o": "19",
        "m": 0,
-       "r": 17,
+       "r": 90,
+       "w": 2
+      },
+      {
+       "p": "Aiden Markram",
+       "o": "1",
+       "m": 0,
+       "r": 9,
        "w": 0
       }
      ],
@@ -440,12 +501,125 @@
        "catch": 1,
        "stumping": 0,
        "runout": 0
+      },
+      {
+       "p": "Ryan Rickelton",
+       "catch": 3,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Temba Bavuma",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Zubayr Hamza",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
+      }
+     ]
+    },
+    {
+     "team": "SOU",
+     "label": "South Africa,England 2nd innings",
+     "score": "160/2 (30 ov)",
+     "batting": [
+      {
+       "p": "Aiden Markram",
+       "r": 10,
+       "b": 24,
+       "f": 0,
+       "s": 0,
+       "out": true,
+       "how": "c Ollie Robinson b Gus Atkinson"
+      },
+      {
+       "p": "Marques Ackerman",
+       "r": 108,
+       "b": 96,
+       "f": 18,
+       "s": 1,
+       "out": false,
+       "how": "batting"
+      },
+      {
+       "p": "Zubayr Hamza",
+       "r": 25,
+       "b": 40,
+       "f": 5,
+       "s": 0,
+       "out": true,
+       "how": "b Dan Lawrence"
+      },
+      {
+       "p": "Temba Bavuma",
+       "r": 16,
+       "b": 20,
+       "f": 1,
+       "s": 1,
+       "out": false,
+       "how": "batting"
+      }
+     ],
+     "bowling": [
+      {
+       "p": "Ollie Robinson",
+       "o": "7",
+       "m": 1,
+       "r": 30,
+       "w": 0
+      },
+      {
+       "p": "Gus Atkinson",
+       "o": "7",
+       "m": 1,
+       "r": 22,
+       "w": 1
+      },
+      {
+       "p": "Jofra Archer",
+       "o": "5",
+       "m": 1,
+       "r": 25,
+       "w": 0
+      },
+      {
+       "p": "Sonny Baker",
+       "o": "2",
+       "m": 0,
+       "r": 31,
+       "w": 0
+      },
+      {
+       "p": "Dan Lawrence",
+       "o": "8",
+       "m": 1,
+       "r": 48,
+       "w": 1
+      },
+      {
+       "p": "Joe Root",
+       "o": "1",
+       "m": 0,
+       "r": 3,
+       "w": 0
+      }
+     ],
+     "fielding": [
+      {
+       "p": "Ollie Robinson",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
       }
      ]
     }
    ],
    "source": "cricketdata",
-   "fetchedAt": "2026-12-19T19:06:10.336Z"
+   "fetchedAt": "2026-12-20T04:55:07.079Z"
   }
  },
  "ids": {
