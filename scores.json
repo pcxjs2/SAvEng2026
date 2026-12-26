@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T17:18:26.474Z",
+ "updated": "2026-12-26T09:52:33.787Z",
  "matches": {
   "t1": {
    "status": "result",
@@ -620,6 +620,103 @@
    ],
    "source": "cricketdata",
    "fetchedAt": "2026-12-20T17:18:26.474Z"
+  },
+  "t2": {
+   "status": "live",
+   "statusText": "Day 1: 1st Session - South Africa opt to bat",
+   "innings": [
+    {
+     "team": "SA",
+     "label": "South Africa 1st innings",
+     "score": "40/3 (13 ov)",
+     "batting": [
+      {
+       "p": "Aiden Markram",
+       "r": 0,
+       "b": 4,
+       "f": 0,
+       "s": 0,
+       "out": true,
+       "how": "b Ollie Robinson"
+      },
+      {
+       "p": "Marques Ackerman",
+       "r": 25,
+       "b": 28,
+       "f": 4,
+       "s": 1,
+       "out": true,
+       "how": "c Emilio Gay b Jofra Archer"
+      },
+      {
+       "p": "David Bedingham",
+       "r": 6,
+       "b": 11,
+       "f": 1,
+       "s": 0,
+       "out": true,
+       "how": "c Jordan Cox b Ollie Robinson"
+      },
+      {
+       "p": "Temba Bavuma",
+       "r": 3,
+       "b": 21,
+       "f": 0,
+       "s": 0,
+       "out": false,
+       "how": "batting"
+      },
+      {
+       "p": "Tony de Zorzi",
+       "r": 1,
+       "b": 11,
+       "f": 0,
+       "s": 0,
+       "out": false,
+       "how": "batting"
+      }
+     ],
+     "bowling": [
+      {
+       "p": "Ollie Robinson",
+       "o": "6.3",
+       "m": 2,
+       "r": 8,
+       "w": 2
+      },
+      {
+       "p": "Gus Atkinson",
+       "o": "3",
+       "m": 0,
+       "r": 16,
+       "w": 0
+      },
+      {
+       "p": "Jofra Archer",
+       "o": "3",
+       "m": 1,
+       "r": 11,
+       "w": 1
+      }
+     ],
+     "fielding": [
+      {
+       "p": "Emilio Gay",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Jordan Cox",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
+      }
+     ]
+    }
+   ],
+   "source": "cricketdata",
+   "fetchedAt": "2026-12-26T09:52:33.787Z"
   }
  },
  "ids": {
