@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T09:52:33.787Z",
+ "updated": "2026-12-26T17:39:48.348Z",
  "matches": {
   "t1": {
    "status": "result",
@@ -623,12 +623,12 @@
   },
   "t2": {
    "status": "live",
-   "statusText": "Day 1: 1st Session - South Africa opt to bat",
+   "statusText": "Day 1: Stumps - England trail by 239 runs",
    "innings": [
     {
      "team": "SA",
      "label": "South Africa 1st innings",
-     "score": "40/3 (13 ov)",
+     "score": "247 (75.4 ov)",
      "batting": [
       {
        "p": "Aiden Markram",
@@ -659,44 +659,119 @@
       },
       {
        "p": "Temba Bavuma",
-       "r": 3,
-       "b": 21,
-       "f": 0,
+       "r": 84,
+       "b": 193,
+       "f": 10,
        "s": 0,
-       "out": false,
-       "how": "batting"
+       "out": true,
+       "how": "c Ben Duckett b Gus Atkinson"
       },
       {
        "p": "Tony de Zorzi",
-       "r": 1,
-       "b": 11,
-       "f": 0,
+       "r": 14,
+       "b": 35,
+       "f": 2,
+       "s": 0,
+       "out": true,
+       "how": "c Harry Brook b Gus Atkinson"
+      },
+      {
+       "p": "Ryan Rickelton",
+       "r": 43,
+       "b": 81,
+       "f": 5,
+       "s": 0,
+       "out": true,
+       "how": "c Jamie Smith b Sonny Baker"
+      },
+      {
+       "p": "Wiaan Mulder",
+       "r": 16,
+       "b": 26,
+       "f": 2,
+       "s": 0,
+       "out": true,
+       "how": "c Jordan Cox b Dan Lawrence"
+      },
+      {
+       "p": "Marco Jansen",
+       "r": 36,
+       "b": 53,
+       "f": 7,
+       "s": 0,
+       "out": true,
+       "how": "c Ben Duckett b Dan Lawrence"
+      },
+      {
+       "p": "Kagiso Rabada",
+       "r": 7,
+       "b": 12,
+       "f": 1,
+       "s": 0,
+       "out": true,
+       "how": "c and b Jofra Archer"
+      },
+      {
+       "p": "Anrich Nortje",
+       "r": 8,
+       "b": 9,
+       "f": 2,
        "s": 0,
        "out": false,
-       "how": "batting"
+       "how": "not out"
+      },
+      {
+       "p": "Dane Paterson",
+       "r": 0,
+       "b": 3,
+       "f": 0,
+       "s": 0,
+       "out": true,
+       "how": "b Dan Lawrence"
       }
      ],
      "bowling": [
       {
        "p": "Ollie Robinson",
-       "o": "6.3",
-       "m": 2,
-       "r": 8,
+       "o": "18",
+       "m": 6,
+       "r": 32,
        "w": 2
       },
       {
        "p": "Gus Atkinson",
-       "o": "3",
-       "m": 0,
-       "r": 16,
-       "w": 0
+       "o": "15",
+       "m": 4,
+       "r": 54,
+       "w": 2
       },
       {
        "p": "Jofra Archer",
-       "o": "3",
-       "m": 1,
-       "r": 11,
+       "o": "17",
+       "m": 3,
+       "r": 74,
+       "w": 2
+      },
+      {
+       "p": "Sonny Baker",
+       "o": "15",
+       "m": 2,
+       "r": 48,
        "w": 1
+      },
+      {
+       "p": "Harry Brook",
+       "o": "1",
+       "m": 0,
+       "r": 8,
+       "w": 0
+      },
+      {
+       "p": "Dan Lawrence",
+       "o": "9.4",
+       "m": 1,
+       "r": 24,
+       "w": 3
       }
      ],
      "fielding": [
@@ -708,15 +783,81 @@
       },
       {
        "p": "Jordan Cox",
+       "catch": 2,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Ben Duckett",
+       "catch": 2,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Harry Brook",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Jamie Smith",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Jofra Archer",
        "catch": 1,
        "stumping": 0,
        "runout": 0
       }
      ]
+    },
+    {
+     "team": "SOU",
+     "label": "South Africa,England 1st innings",
+     "score": "8/0 (4 ov)",
+     "batting": [
+      {
+       "p": "Emilio Gay",
+       "r": 2,
+       "b": 11,
+       "f": 0,
+       "s": 0,
+       "out": false,
+       "how": "batting"
+      },
+      {
+       "p": "Ben Duckett",
+       "r": 6,
+       "b": 13,
+       "f": 0,
+       "s": 0,
+       "out": false,
+       "how": "batting"
+      }
+     ],
+     "bowling": [
+      {
+       "p": "Kagiso Rabada",
+       "o": "2",
+       "m": 0,
+       "r": 6,
+       "w": 0
+      },
+      {
+       "p": "Dane Paterson",
+       "o": "2",
+       "m": 0,
+       "r": 2,
+       "w": 0
+      }
+     ],
+     "fielding": []
     }
    ],
    "source": "cricketdata",
-   "fetchedAt": "2026-12-26T09:52:33.787Z"
+   "fetchedAt": "2026-12-26T17:39:48.347Z"
   }
  },
  "ids": {
