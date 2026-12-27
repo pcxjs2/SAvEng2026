@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T13:10:09.344Z",
+ "updated": "2026-12-27T19:43:00.156Z",
  "matches": {
   "t1": {
    "status": "result",
@@ -623,7 +623,7 @@
   },
   "t2": {
    "status": "live",
-   "statusText": "Day 2: 3rd Session - England lead by 3 runs",
+   "statusText": "Day 2: Stumps - South Africa lead by 63 runs",
    "innings": [
     {
      "team": "SA",
@@ -816,7 +816,7 @@
     {
      "team": "SOU",
      "label": "South Africa,England 1st innings",
-     "score": "250/8 (55.3 ov)",
+     "score": "267 (60.2 ov)",
      "batting": [
       {
        "p": "Emilio Gay",
@@ -847,44 +847,98 @@
       },
       {
        "p": "Joe Root",
-       "r": 28,
-       "b": 45,
-       "f": 5,
+       "r": 46,
+       "b": 75,
+       "f": 8,
        "s": 0,
-       "out": false,
-       "how": "batting"
+       "out": true,
+       "how": "c Ryan Rickelton b Kagiso Rabada"
       },
       {
        "p": "Harry Brook",
-       "r": 17,
-       "b": 33,
+       "r": 18,
+       "b": 38,
        "f": 3,
        "s": 0,
+       "out": true,
+       "how": "c Ryan Rickelton b Anrich Nortje"
+      },
+      {
+       "p": "Dan Lawrence",
+       "r": 14,
+       "b": 22,
+       "f": 3,
+       "s": 0,
+       "out": true,
+       "how": "c Ryan Rickelton b Anrich Nortje"
+      },
+      {
+       "p": "Jordan Cox",
+       "r": 26,
+       "b": 28,
+       "f": 5,
+       "s": 0,
+       "out": true,
+       "how": "c David Bedingham b Marco Jansen"
+      },
+      {
+       "p": "Gus Atkinson",
+       "r": 75,
+       "b": 85,
+       "f": 11,
+       "s": 1,
+       "out": true,
+       "how": "c Tony de Zorzi b Anrich Nortje"
+      },
+      {
+       "p": "Ollie Robinson",
+       "r": 25,
+       "b": 32,
+       "f": 4,
+       "s": 0,
+       "out": true,
+       "how": "c Ryan Rickelton b Anrich Nortje"
+      },
+      {
+       "p": "Jofra Archer",
+       "r": 6,
+       "b": 14,
+       "f": 0,
+       "s": 0,
+       "out": true,
+       "how": "c Anrich Nortje b Aiden Markram"
+      },
+      {
+       "p": "Sonny Baker",
+       "r": 0,
+       "b": 4,
+       "f": 0,
+       "s": 0,
        "out": false,
-       "how": "batting"
+       "how": "not out"
       }
      ],
      "bowling": [
       {
        "p": "Kagiso Rabada",
-       "o": "7.3",
-       "m": 0,
-       "r": 29,
-       "w": 2
+       "o": "16",
+       "m": 1,
+       "r": 73,
+       "w": 3
       },
       {
        "p": "Dane Paterson",
-       "o": "8",
+       "o": "14",
        "m": 1,
-       "r": 21,
+       "r": 49,
        "w": 1
       },
       {
        "p": "Marco Jansen",
-       "o": "5",
+       "o": "12",
        "m": 1,
-       "r": 15,
-       "w": 0
+       "r": 46,
+       "w": 1
       },
       {
        "p": "Wiaan Mulder",
@@ -895,10 +949,17 @@
       },
       {
        "p": "Anrich Nortje",
-       "o": "1",
+       "o": "13",
        "m": 0,
-       "r": 6,
-       "w": 0
+       "r": 82,
+       "w": 4
+      },
+      {
+       "p": "Aiden Markram",
+       "o": "2.2",
+       "m": 1,
+       "r": 1,
+       "w": 1
       }
      ],
      "fielding": [
@@ -910,6 +971,111 @@
       },
       {
        "p": "Ryan Rickelton",
+       "catch": 5,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "David Bedingham",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Tony de Zorzi",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Anrich Nortje",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
+      }
+     ]
+    },
+    {
+     "team": "SA",
+     "label": "South Africa 2nd innings",
+     "score": "83/2 (22 ov)",
+     "batting": [
+      {
+       "p": "Aiden Markram",
+       "r": 19,
+       "b": 31,
+       "f": 4,
+       "s": 0,
+       "out": true,
+       "how": "c Jordan Cox b Jofra Archer"
+      },
+      {
+       "p": "Marques Ackerman",
+       "r": 12,
+       "b": 13,
+       "f": 2,
+       "s": 0,
+       "out": true,
+       "how": "c Dan Lawrence b Gus Atkinson"
+      },
+      {
+       "p": "David Bedingham",
+       "r": 41,
+       "b": 47,
+       "f": 7,
+       "s": 0,
+       "out": false,
+       "how": "batting"
+      },
+      {
+       "p": "Temba Bavuma",
+       "r": 11,
+       "b": 41,
+       "f": 2,
+       "s": 0,
+       "out": false,
+       "how": "batting"
+      }
+     ],
+     "bowling": [
+      {
+       "p": "Ollie Robinson",
+       "o": "7",
+       "m": 2,
+       "r": 29,
+       "w": 0
+      },
+      {
+       "p": "Gus Atkinson",
+       "o": "6",
+       "m": 2,
+       "r": 22,
+       "w": 1
+      },
+      {
+       "p": "Jofra Archer",
+       "o": "5",
+       "m": 0,
+       "r": 16,
+       "w": 1
+      },
+      {
+       "p": "Sonny Baker",
+       "o": "4",
+       "m": 0,
+       "r": 16,
+       "w": 0
+      }
+     ],
+     "fielding": [
+      {
+       "p": "Jordan Cox",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Dan Lawrence",
        "catch": 1,
        "stumping": 0,
        "runout": 0
@@ -918,7 +1084,7 @@
     }
    ],
    "source": "cricketdata",
-   "fetchedAt": "2026-12-27T13:10:09.344Z"
+   "fetchedAt": "2026-12-27T19:43:00.156Z"
   }
  },
  "ids": {
