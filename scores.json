@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T11:22:21.904Z",
+ "updated": "2026-12-28T22:24:05.894Z",
  "matches": {
   "t1": {
    "status": "result",
@@ -623,7 +623,7 @@
   },
   "t2": {
    "status": "live",
-   "statusText": "Day 3: 2nd Session - South Africa lead by 213 runs",
+   "statusText": "Day 3: Stumps - South Africa lead by 385 runs",
    "innings": [
     {
      "team": "SA",
@@ -998,7 +998,7 @@
     {
      "team": "SA",
      "label": "South Africa 2nd innings",
-     "score": "233/3 (56.2 ov)",
+     "score": "405/9 (103 ov)",
      "batting": [
       {
        "p": "Aiden Markram",
@@ -1020,19 +1020,64 @@
       },
       {
        "p": "David Bedingham",
-       "r": 110,
-       "b": 122,
-       "f": 19,
+       "r": 182,
+       "b": 218,
+       "f": 30,
+       "s": 0,
+       "out": true,
+       "how": "c Jordan Cox b Sonny Baker"
+      },
+      {
+       "p": "Temba Bavuma",
+       "r": 56,
+       "b": 131,
+       "f": 6,
+       "s": 1,
+       "out": true,
+       "how": "c Jordan Cox b Sonny Baker"
+      },
+      {
+       "p": "Tony de Zorzi",
+       "r": 9,
+       "b": 21,
+       "f": 1,
+       "s": 0,
+       "out": true,
+       "how": "c Jordan Cox b Ollie Robinson"
+      },
+      {
+       "p": "Ryan Rickelton",
+       "r": 0,
+       "b": 13,
+       "f": 0,
+       "s": 0,
+       "out": true,
+       "how": "lbw b Jofra Archer"
+      },
+      {
+       "p": "Wiaan Mulder",
+       "r": 38,
+       "b": 58,
+       "f": 5,
+       "s": 1,
+       "out": true,
+       "how": "b Gus Atkinson"
+      },
+      {
+       "p": "Marco Jansen",
+       "r": 18,
+       "b": 30,
+       "f": 3,
        "s": 0,
        "out": false,
        "how": "batting"
       },
       {
-       "p": "Temba Bavuma",
-       "r": 56,
-       "b": 130,
-       "f": 6,
-       "s": 1,
+       "p": "Kagiso Rabada",
+       "r": 5,
+       "b": 11,
+       "f": 1,
+       "s": 0,
        "out": false,
        "how": "batting"
       }
@@ -1040,44 +1085,51 @@
      "bowling": [
       {
        "p": "Ollie Robinson",
-       "o": "12",
-       "m": 3,
-       "r": 55,
-       "w": 0
+       "o": "24",
+       "m": 6,
+       "r": 83,
+       "w": 1
       },
       {
        "p": "Gus Atkinson",
-       "o": "12",
+       "o": "18.2",
        "m": 3,
-       "r": 42,
-       "w": 1
+       "r": 74,
+       "w": 2
       },
       {
        "p": "Jofra Archer",
-       "o": "9",
+       "o": "15",
        "m": 0,
-       "r": 50,
-       "w": 1
+       "r": 73,
+       "w": 2
       },
       {
        "p": "Sonny Baker",
-       "o": "9",
+       "o": "17",
        "m": 1,
-       "r": 31,
-       "w": 0
+       "r": 67,
+       "w": 2
       },
       {
        "p": "Dan Lawrence",
-       "o": "7",
+       "o": "11",
        "m": 1,
-       "r": 21,
+       "r": 29,
+       "w": 0
+      },
+      {
+       "p": "Joe Root",
+       "o": "2",
+       "m": 0,
+       "r": 15,
        "w": 0
       }
      ],
      "fielding": [
       {
        "p": "Jordan Cox",
-       "catch": 1,
+       "catch": 4,
        "stumping": 0,
        "runout": 0
       },
@@ -1091,7 +1143,7 @@
     }
    ],
    "source": "cricketdata",
-   "fetchedAt": "2026-12-28T11:22:21.904Z"
+   "fetchedAt": "2026-12-28T22:24:05.893Z"
   }
  },
  "ids": {
