@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T19:43:00.156Z",
+ "updated": "2026-12-28T11:22:21.904Z",
  "matches": {
   "t1": {
    "status": "result",
@@ -623,7 +623,7 @@
   },
   "t2": {
    "status": "live",
-   "statusText": "Day 2: Stumps - South Africa lead by 63 runs",
+   "statusText": "Day 3: 2nd Session - South Africa lead by 213 runs",
    "innings": [
     {
      "team": "SA",
@@ -998,7 +998,7 @@
     {
      "team": "SA",
      "label": "South Africa 2nd innings",
-     "score": "83/2 (22 ov)",
+     "score": "233/3 (56.2 ov)",
      "batting": [
       {
        "p": "Aiden Markram",
@@ -1020,19 +1020,19 @@
       },
       {
        "p": "David Bedingham",
-       "r": 41,
-       "b": 47,
-       "f": 7,
+       "r": 110,
+       "b": 122,
+       "f": 19,
        "s": 0,
        "out": false,
        "how": "batting"
       },
       {
        "p": "Temba Bavuma",
-       "r": 11,
-       "b": 41,
-       "f": 2,
-       "s": 0,
+       "r": 56,
+       "b": 130,
+       "f": 6,
+       "s": 1,
        "out": false,
        "how": "batting"
       }
@@ -1040,30 +1040,37 @@
      "bowling": [
       {
        "p": "Ollie Robinson",
-       "o": "7",
-       "m": 2,
-       "r": 29,
+       "o": "12",
+       "m": 3,
+       "r": 55,
        "w": 0
       },
       {
        "p": "Gus Atkinson",
-       "o": "6",
-       "m": 2,
-       "r": 22,
+       "o": "12",
+       "m": 3,
+       "r": 42,
        "w": 1
       },
       {
        "p": "Jofra Archer",
-       "o": "5",
+       "o": "9",
        "m": 0,
-       "r": 16,
+       "r": 50,
        "w": 1
       },
       {
        "p": "Sonny Baker",
-       "o": "4",
-       "m": 0,
-       "r": 16,
+       "o": "9",
+       "m": 1,
+       "r": 31,
+       "w": 0
+      },
+      {
+       "p": "Dan Lawrence",
+       "o": "7",
+       "m": 1,
+       "r": 21,
        "w": 0
       }
      ],
@@ -1084,7 +1091,7 @@
     }
    ],
    "source": "cricketdata",
-   "fetchedAt": "2026-12-27T19:43:00.156Z"
+   "fetchedAt": "2026-12-28T11:22:21.904Z"
   }
  },
  "ids": {
