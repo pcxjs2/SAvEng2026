@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T22:24:05.894Z",
+ "updated": "2026-12-29T07:00:26.474Z",
  "matches": {
   "t1": {
    "status": "result",
@@ -1065,18 +1065,36 @@
       },
       {
        "p": "Marco Jansen",
-       "r": 18,
-       "b": 30,
-       "f": 3,
-       "s": 0,
+       "r": 50,
+       "b": 76,
+       "f": 8,
+       "s": 1,
        "out": false,
        "how": "batting"
       },
       {
        "p": "Kagiso Rabada",
        "r": 5,
-       "b": 11,
+       "b": 12,
        "f": 1,
+       "s": 0,
+       "out": true,
+       "how": "b Gus Atkinson"
+      },
+      {
+       "p": "Anrich Nortje",
+       "r": 6,
+       "b": 30,
+       "f": 1,
+       "s": 0,
+       "out": true,
+       "how": "c Sonny Baker b Ollie Robinson"
+      },
+      {
+       "p": "Dane Paterson",
+       "r": 23,
+       "b": 17,
+       "f": 5,
        "s": 0,
        "out": false,
        "how": "batting"
@@ -1085,37 +1103,37 @@
      "bowling": [
       {
        "p": "Ollie Robinson",
-       "o": "24",
-       "m": 6,
-       "r": 83,
-       "w": 1
-      },
-      {
-       "p": "Gus Atkinson",
-       "o": "18.2",
-       "m": 3,
-       "r": 74,
+       "o": "26",
+       "m": 7,
+       "r": 87,
        "w": 2
       },
       {
+       "p": "Gus Atkinson",
+       "o": "22",
+       "m": 4,
+       "r": 92,
+       "w": 3
+      },
+      {
        "p": "Jofra Archer",
-       "o": "15",
-       "m": 0,
-       "r": 73,
+       "o": "19",
+       "m": 2,
+       "r": 79,
        "w": 2
       },
       {
        "p": "Sonny Baker",
-       "o": "17",
-       "m": 1,
-       "r": 67,
+       "o": "22",
+       "m": 2,
+       "r": 98,
        "w": 2
       },
       {
        "p": "Dan Lawrence",
-       "o": "11",
+       "o": "12",
        "m": 1,
-       "r": 29,
+       "r": 32,
        "w": 0
       },
       {
@@ -1138,12 +1156,18 @@
        "catch": 1,
        "stumping": 0,
        "runout": 0
+      },
+      {
+       "p": "Sonny Baker",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
       }
      ]
     }
    ],
    "source": "cricketdata",
-   "fetchedAt": "2026-12-28T22:24:05.893Z"
+   "fetchedAt": "2026-12-29T07:00:26.474Z"
   }
  },
  "ids": {
