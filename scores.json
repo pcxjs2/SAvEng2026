@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:00:26.474Z",
+ "updated": "2026-12-29T17:14:17.350Z",
  "matches": {
   "t1": {
    "status": "result",
@@ -622,8 +622,8 @@
    "fetchedAt": "2026-12-20T17:18:26.474Z"
   },
   "t2": {
-   "status": "live",
-   "statusText": "Day 3: Stumps - South Africa lead by 385 runs",
+   "status": "result",
+   "statusText": "South Africa won by 191 runs",
    "innings": [
     {
      "team": "SA",
@@ -998,7 +998,7 @@
     {
      "team": "SA",
      "label": "South Africa 2nd innings",
-     "score": "405/9 (103 ov)",
+     "score": "428 (108.2 ov)",
      "batting": [
       {
        "p": "Aiden Markram",
@@ -1065,12 +1065,12 @@
       },
       {
        "p": "Marco Jansen",
-       "r": 50,
-       "b": 76,
-       "f": 8,
-       "s": 1,
+       "r": 70,
+       "b": 104,
+       "f": 9,
+       "s": 3,
        "out": false,
-       "how": "batting"
+       "how": "not out"
       },
       {
        "p": "Kagiso Rabada",
@@ -1092,12 +1092,12 @@
       },
       {
        "p": "Dane Paterson",
-       "r": 23,
-       "b": 17,
+       "r": 25,
+       "b": 22,
        "f": 5,
        "s": 0,
-       "out": false,
-       "how": "batting"
+       "out": true,
+       "how": "c Jordan Cox b Jofra Archer"
       }
      ],
      "bowling": [
@@ -1110,17 +1110,17 @@
       },
       {
        "p": "Gus Atkinson",
-       "o": "22",
+       "o": "25",
        "m": 4,
-       "r": 92,
+       "r": 104,
        "w": 3
       },
       {
        "p": "Jofra Archer",
-       "o": "19",
+       "o": "21.2",
        "m": 2,
-       "r": 79,
-       "w": 2
+       "r": 90,
+       "w": 3
       },
       {
        "p": "Sonny Baker",
@@ -1147,7 +1147,7 @@
      "fielding": [
       {
        "p": "Jordan Cox",
-       "catch": 4,
+       "catch": 5,
        "stumping": 0,
        "runout": 0
       },
@@ -1164,10 +1164,179 @@
        "runout": 0
       }
      ]
+    },
+    {
+     "team": "SOU",
+     "label": "South Africa,England 2nd innings",
+     "score": "217 (38.2 ov)",
+     "batting": [
+      {
+       "p": "Emilio Gay",
+       "r": 2,
+       "b": 8,
+       "f": 0,
+       "s": 0,
+       "out": true,
+       "how": "c Ryan Rickelton b Kagiso Rabada"
+      },
+      {
+       "p": "Ben Duckett",
+       "r": 12,
+       "b": 13,
+       "f": 3,
+       "s": 0,
+       "out": true,
+       "how": "c Aiden Markram b Dane Paterson"
+      },
+      {
+       "p": "Jamie Smith",
+       "r": 0,
+       "b": 1,
+       "f": 0,
+       "s": 0,
+       "out": true,
+       "how": "b Kagiso Rabada"
+      },
+      {
+       "p": "Joe Root",
+       "r": 24,
+       "b": 56,
+       "f": 3,
+       "s": 0,
+       "out": true,
+       "how": "c MJ Ackerman b Anrich Nortje"
+      },
+      {
+       "p": "Harry Brook",
+       "r": 22,
+       "b": 18,
+       "f": 2,
+       "s": 2,
+       "out": true,
+       "how": "c Ryan Rickelton b Kagiso Rabada"
+      },
+      {
+       "p": "Dan Lawrence",
+       "r": 4,
+       "b": 18,
+       "f": 1,
+       "s": 0,
+       "out": true,
+       "how": "c Wiaan Mulder b Anrich Nortje"
+      },
+      {
+       "p": "Jordan Cox",
+       "r": 39,
+       "b": 43,
+       "f": 6,
+       "s": 1,
+       "out": true,
+       "how": "c David Bedingham b Anrich Nortje"
+      },
+      {
+       "p": "Gus Atkinson",
+       "r": 48,
+       "b": 45,
+       "f": 6,
+       "s": 1,
+       "out": true,
+       "how": "c Aiden Markram b Wiaan Mulder"
+      },
+      {
+       "p": "Ollie Robinson",
+       "r": 2,
+       "b": 8,
+       "f": 0,
+       "s": 0,
+       "out": true,
+       "how": "c Aiden Markram b Anrich Nortje"
+      },
+      {
+       "p": "Jofra Archer",
+       "r": 34,
+       "b": 25,
+       "f": 4,
+       "s": 1,
+       "out": false,
+       "how": "not out"
+      },
+      {
+       "p": "Sonny Baker",
+       "r": 1,
+       "b": 4,
+       "f": 0,
+       "s": 0,
+       "out": true,
+       "how": "c Wiaan Mulder b Kagiso Rabada"
+      }
+     ],
+     "bowling": [
+      {
+       "p": "Kagiso Rabada",
+       "o": "11.2",
+       "m": 2,
+       "r": 59,
+       "w": 4
+      },
+      {
+       "p": "Dane Paterson",
+       "o": "6",
+       "m": 1,
+       "r": 17,
+       "w": 1
+      },
+      {
+       "p": "Marco Jansen",
+       "o": "8",
+       "m": 1,
+       "r": 31,
+       "w": 0
+      },
+      {
+       "p": "Anrich Nortje",
+       "o": "10",
+       "m": 1,
+       "r": 59,
+       "w": 4
+      },
+      {
+       "p": "Wiaan Mulder",
+       "o": "3",
+       "m": 0,
+       "r": 31,
+       "w": 1
+      }
+     ],
+     "fielding": [
+      {
+       "p": "Ryan Rickelton",
+       "catch": 2,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Aiden Markram",
+       "catch": 3,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "Wiaan Mulder",
+       "catch": 2,
+       "stumping": 0,
+       "runout": 0
+      },
+      {
+       "p": "David Bedingham",
+       "catch": 1,
+       "stumping": 0,
+       "runout": 0
+      }
+     ]
     }
    ],
    "source": "cricketdata",
-   "fetchedAt": "2026-12-29T07:00:26.474Z"
+   "fetchedAt": "2026-12-29T17:14:17.350Z"
   }
  },
  "ids": {
